@@ -1,4 +1,4 @@
-from copy import deepcopy
+from copy import copy, deepcopy
 from datetime import datetime, timedelta
 import os
 
@@ -24,11 +24,11 @@ class InMemoryCollection:
     def find_one(self, query):
         for row in self.rows:
             if self._matches(row, query):
-                return deepcopy(row)
+                return copy.deepcopy(row)
         return None
 
     def insert_one(self, document):
-        item = deepcopy(document)
+        item = copy.deepcopy(document)
         item.setdefault("_id", ObjectId())
         self.rows.append(item)
         return type("InsertOneResult", (), {"inserted_id": item["_id"]})()
