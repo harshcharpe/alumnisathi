@@ -1,3 +1,4 @@
+import re
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from db import (
@@ -11,6 +12,8 @@ from db import (
     networking_collection,
     notifications_collection,
     privacy_collection,
+    referrals_collection,
+    initial_seed_data,
 )
 from bson.objectid import ObjectId 
 
@@ -40,147 +43,43 @@ app.config['SECRET_KEY'] = secret_key
 bcrypt = Bcrypt(app)
 
 
+def get_seed():
+    try:
+        return initial_seed_data()
+    except Exception:
+        return {}
+
+
 def demo_jobs():
-    now = datetime.now()
-    return [
-        {
-            "_id": "demo-job-1",
-            "title": "Frontend Developer Intern",
-            "company": "CampusBridge Labs",
-            "location": "Remote",
-            "description": "Build polished student and alumni dashboards with HTML, CSS, JavaScript, and Flask APIs.",
-            "postedBy": "demo",
-            "postDate": now - timedelta(days=2),
-        },
-        {
-            "_id": "demo-job-2",
-            "title": "Data Analyst",
-            "company": "Nexa Analytics",
-            "location": "Bengaluru",
-            "description": "Turn placement, mentorship, and event data into useful reports for the alumni office.",
-            "postedBy": "demo",
-            "postDate": now - timedelta(days=5),
-        },
-    ]
+    return get_seed().get("jobs", [])
 
 
 def demo_events():
-    now = datetime.now()
-    return [
-        {
-            "_id": "demo-event-1",
-            "title": "Alumni Career Night",
-            "date": now + timedelta(days=14),
-            "location": "Main Auditorium",
-            "description": "Meet seniors from engineering, product, design, and startup roles.",
-            "postedBy": "demo",
-            "postDate": now,
-        },
-        {
-            "_id": "demo-event-2",
-            "title": "Founders Roundtable",
-            "date": now + timedelta(days=30),
-            "location": "Innovation Cell",
-            "description": "A small-format meetup for alumni founders and students exploring startups.",
-            "postedBy": "demo",
-            "postDate": now,
-        },
-    ]
+    return get_seed().get("events", [])
 
 
 def demo_networking():
-    return [
-        {
-            "_id": "demo-network-1",
-            "fullName": "Priya Sharma",
-            "graduationYear": "2018",
-            "industry": "Software Engineering",
-            "location": "Bengaluru",
-            "interests": ["frontend", "mentorship", "startups"],
-            "bio": "Senior frontend engineer helping students build production-ready portfolios.",
-            "visibility": "public",
-        },
-        {
-            "_id": "demo-network-2",
-            "fullName": "Rahul Mehta",
-            "graduationYear": "2015",
-            "industry": "Marketing",
-            "location": "Mumbai",
-            "interests": ["growth", "branding", "career advice"],
-            "bio": "Growth lead mentoring alumni who want to move into product marketing.",
-            "visibility": "public",
-        },
-    ]
+    return get_seed().get("networking", [])
 
 
 def demo_knowledge():
-    now = datetime.now()
-    return [
-        {
-            "_id": "demo-knowledge-1",
-            "title": "How to prepare for product interviews",
-            "category": "Career",
-            "content": "Break the interview into product sense, execution, analytics, and communication rounds.",
-            "author": "Anjali Verma",
-            "createdAt": now - timedelta(days=1),
-        },
-        {
-            "_id": "demo-knowledge-2",
-            "title": "Webinar: Building your first startup team",
-            "category": "Webinar",
-            "content": "A practical session on finding co-founders, validating ideas, and talking to users.",
-            "author": "Founders Club",
-            "createdAt": now - timedelta(days=4),
-        },
-    ]
+    return get_seed().get("knowledge", [])
 
 
 def demo_mentorship():
-    return [
-        {
-            "_id": "demo-mentor-1",
-            "mentorName": "Dr. Kavita Rao",
-            "expertise": "Higher Studies",
-            "availability": "Saturdays",
-            "description": "Guidance for MS, PhD, scholarships, and research profiles.",
-            "createdAt": datetime.now(),
-        }
-    ]
+    return get_seed().get("mentorship", [])
 
 
 def demo_achievements():
-    return [
-        {
-            "_id": "demo-achievement-1",
-            "name": "Amit Singh",
-            "title": "Forbes 30 Under 30",
-            "description": "Recognized for work in accessible education technology.",
-            "year": "2026",
-            "createdAt": datetime.now(),
-        }
-    ]
+    return get_seed().get("achievements", [])
 
 
 def demo_giving():
-    return [
-        {
-            "_id": "demo-giving-1",
-            "title": "Student Scholarship Fund",
-            "goal": 500000,
-            "raised": 185000,
-            "description": "Support need-based scholarships for current students.",
-            "createdAt": datetime.now(),
-        }
-    ]
+    return get_seed().get("giving", [])
 
 
 def demo_notifications():
-    now = datetime.now()
-    return [
-        {"_id": "demo-note-1", "message": "New alumni career night announced.", "type": "event", "createdAt": now},
-        {"_id": "demo-note-2", "message": "2 new career opportunities posted this week.", "type": "career", "createdAt": now},
-        {"_id": "demo-note-3", "message": "Priya Sharma is available for mentorship.", "type": "networking", "createdAt": now},
-    ]
+    return get_seed().get("notifications", [])
 
 
 def serialize_document(document):
@@ -385,13 +284,32 @@ def update_user_profile(current_alumni):
 
 @app.route('/api/networking', methods=['GET'])
 def get_networking_directory():
+    search_q = request.args.get('q', '').strip()
+    user_query = {"visibility": "public"}
+    curated_query = {}
+    if search_q:
+        rgx = re.compile(re.escape(search_q), re.IGNORECASE)
+        user_query["$or"] = [
+            {"fullName": rgx},
+            {"industry": rgx},
+            {"location": rgx},
+            {"bio": rgx},
+        ]
+        curated_query = {
+            "$or": [
+                {"fullName": rgx},
+                {"industry": rgx},
+                {"location": rgx},
+                {"bio": rgx},
+            ]
+        }
     alumni_profiles = [
         serialize_document(alumni)
-        for alumni in alumni_collection.find({"visibility": "public"})
+        for alumni in alumni_collection.find(user_query)
     ]
     for profile in alumni_profiles:
         profile.pop("password", None)
-    curated_profiles = collection_items(networking_collection, fallback=demo_networking)
+    curated_profiles = collection_items(networking_collection, fallback=demo_networking, query=curated_query)
     return jsonify(alumni_profiles + curated_profiles), 200
 
 
@@ -401,8 +319,8 @@ def create_connection_request(current_alumni):
     data = request.json or {}
     target_name = data.get("targetName", "selected alumnus")
     notifications_collection.insert_one({
-        "message": f"{current_alumni['fullName']} requested to connect with {target_name}.",
-        "type": "networking",
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} requested to connect with {target_name}.",
+        "type": "🤝 Connection",
         "createdAt": datetime.now(),
         "userId": str(current_alumni["_id"]),
     })
@@ -430,6 +348,12 @@ def create_knowledge_post(current_alumni):
         "createdAt": datetime.now(),
     }
     knowledge_collection.insert_one(post)
+    notifications_collection.insert_one({
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} shared '{data['title']}' in {data['category']}.",
+        "type": "📚 Knowledge",
+        "createdAt": datetime.now(),
+        "userId": str(current_alumni["_id"]),
+    })
     return jsonify({"msg": "Knowledge post shared successfully."}), 201
 
 
@@ -452,7 +376,28 @@ def create_mentorship_program(current_alumni):
         "description": data["description"],
         "createdAt": datetime.now(),
     })
+    notifications_collection.insert_one({
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} opened mentorship sessions for '{data['expertise']}'.",
+        "type": "🎓 Mentorship",
+        "createdAt": datetime.now(),
+        "userId": str(current_alumni["_id"]),
+    })
     return jsonify({"msg": "Mentorship offer added successfully."}), 201
+
+
+@app.route('/api/mentorship/request', methods=['POST'])
+@token_required
+def request_mentorship_session(current_alumni):
+    data = request.json or {}
+    mentor_name = data.get("mentorName", "Mentor")
+    expertise = data.get("expertise", "Career")
+    notifications_collection.insert_one({
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} requested a 1:1 mentorship session with {mentor_name} ({expertise}).",
+        "type": "🎓 Mentorship",
+        "createdAt": datetime.now(),
+        "userId": str(current_alumni["_id"]),
+    })
+    return jsonify({"msg": f"Mentorship request submitted to {mentor_name}! They will be notified."}), 201
 
 
 @app.route('/api/achievements', methods=['GET'])
@@ -473,6 +418,12 @@ def create_achievement(current_alumni):
         "description": data["description"],
         "year": data["year"],
         "createdAt": datetime.now(),
+    })
+    notifications_collection.insert_one({
+        "message": f"Hall of Fame: {data['name']} was honored for '{data['title']}' ({data['year']})!",
+        "type": "🏆 Achievement",
+        "createdAt": datetime.now(),
+        "userId": str(current_alumni["_id"]),
     })
     return jsonify({"msg": "Achievement added to the board."}), 201
 
@@ -546,7 +497,7 @@ def get_stats():
 @app.route('/api/jobs', methods=['POST'])
 @token_required
 def create_job(current_alumni):
-    data = request.json
+    data = request.json or {}
     required_fields = ['title', 'company', 'location', 'description']
     if not all(field in data for field in required_fields):
         return jsonify({"msg": "Missing required job details."}), 400
@@ -555,18 +506,70 @@ def create_job(current_alumni):
         "title": data.get('title'),
         "company": data.get('company'),
         "location": data.get('location'),
+        "employmentType": data.get('employmentType', 'Full-time / Internship'),
         "description": data.get('description'),
         "postedBy": str(current_alumni['_id']),
+        "postedByName": current_alumni.get('fullName', 'Alumnus'),
         "postDate": datetime.now()
     }
     jobs_collection.insert_one(new_job)
+
+    notifications_collection.insert_one({
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} posted an opportunity: {data.get('title')} at {data.get('company')}.",
+        "type": "💼 Job Referral",
+        "createdAt": datetime.now(),
+        "userId": str(current_alumni["_id"]),
+    })
+
     return jsonify({"msg": "Job posted successfully to Career Hub."}), 201
+
+
+@app.route('/api/jobs/referral', methods=['POST'])
+@token_required
+def request_job_referral(current_alumni):
+    data = request.json or {}
+    title = data.get('title') or data.get('role') or 'Position'
+    company = data.get('company') or 'Company'
+    job_id = data.get('jobId')
+
+    referral_record = {
+        "jobId": job_id,
+        "title": title,
+        "company": company,
+        "applicantId": str(current_alumni["_id"]),
+        "applicantName": current_alumni.get("fullName", "Alumnus"),
+        "applicantEmail": current_alumni.get("email", ""),
+        "status": "pending",
+        "createdAt": datetime.now()
+    }
+    referrals_collection.insert_one(referral_record)
+
+    notifications_collection.insert_one({
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} requested an internal referral for {title} at {company}.",
+        "type": "💼 Job Referral",
+        "createdAt": datetime.now(),
+        "userId": str(current_alumni["_id"]),
+    })
+
+    return jsonify({"msg": f"Referral request submitted for '{title}' at {company}!"}), 201
 
 
 @app.route('/api/jobs', methods=['GET'])
 def get_all_jobs():
-    jobs_list = [serialize_document(job) for job in jobs_collection.find().sort("postDate", -1)]
-    if not jobs_list:
+    search_q = request.args.get('q', '').strip()
+    query = {}
+    if search_q:
+        rgx = re.compile(re.escape(search_q), re.IGNORECASE)
+        query = {
+            "$or": [
+                {"title": rgx},
+                {"company": rgx},
+                {"location": rgx},
+                {"description": rgx},
+            ]
+        }
+    jobs_list = [serialize_document(job) for job in jobs_collection.find(query).sort("postDate", -1)]
+    if not jobs_list and not search_q:
         jobs_list = [serialize_document(job) for job in demo_jobs()]
     return jsonify(jobs_list), 200
 
