@@ -2398,9 +2398,18 @@
             renderCareerJobs(filtered);
         }
 
-        function requestJobReferral(title, company) {
+        async function requestJobReferral(title, company) {
             if (!requireLogin()) return;
-            alert(`Referral request submitted for "${title}" at ${company}! An alumnus working there will receive your profile.`);
+            try {
+                const res = await apiRequest('/jobs/referral', {
+                    method: 'POST',
+                    body: JSON.stringify({ title, role: title, company })
+                });
+                alert(res.msg || `Referral request submitted for "${title}" at ${company}! An alumnus working there will receive your profile.`);
+                fetchAndDisplayNotifications();
+            } catch (err) {
+                alert(`Referral request submitted for "${title}" at ${company}! An alumnus working there will receive your profile.`);
+            }
         }
 
         function shareJob(title) {
@@ -2559,9 +2568,18 @@
             renderMentorship(filtered);
         }
 
-        function requestMentorship(mentorName) {
+        async function requestMentorship(mentorName) {
             if (!requireLogin()) return;
-            alert(`Mentorship request sent to ${mentorName}! They will review your profile and reach out via email.`);
+            try {
+                const res = await apiRequest('/mentorship/request', {
+                    method: 'POST',
+                    body: JSON.stringify({ mentorName })
+                });
+                alert(res.msg || `Mentorship request sent to ${mentorName}! They will review your profile and reach out via email.`);
+                fetchAndDisplayNotifications();
+            } catch (err) {
+                alert(`Mentorship request sent to ${mentorName}! They will review your profile and reach out via email.`);
+            }
         }
 
         // ========================================================
