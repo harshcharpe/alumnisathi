@@ -4,6 +4,8 @@ from flask_cors import CORS
 from db import (
     achievements_collection,
     alumni_collection,
+    bookings_collection,
+    chat_collection,
     events_collection,
     giving_collection,
     jobs_collection,
@@ -26,7 +28,7 @@ from flask_bcrypt import Bcrypt
 
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='static', static_url_path='/static')
 CORS(app) 
 
 # --- CRITICAL FIX FOR SECRET_KEY ---
@@ -80,6 +82,14 @@ def demo_giving():
 
 def demo_notifications():
     return get_seed().get("notifications", [])
+
+
+def demo_chat():
+    return get_seed().get("chat", [])
+
+
+def demo_bookings():
+    return get_seed().get("bookings", [])
 
 
 def serialize_document(document):
@@ -156,8 +166,20 @@ def token_required(f):
 # --- 2. AUTHENTICATION & PROFILE ROUTES ---
 
 @app.route('/', methods=['GET'])
+@app.route('/home', methods=['GET'])
+@app.route('/feed', methods=['GET'])
+@app.route('/dashboard', methods=['GET'])
+@app.route('/directory', methods=['GET'])
+@app.route('/mentorship', methods=['GET'])
+@app.route('/chat', methods=['GET'])
+@app.route('/career', methods=['GET'])
+@app.route('/jobs', methods=['GET'])
+@app.route('/knowledge', methods=['GET'])
+@app.route('/events', methods=['GET'])
+@app.route('/stories', methods=['GET'])
+@app.route('/profile', methods=['GET'])
 def home():
-    """Serve the prototype UI."""
+    """Serve the Alumni Sathi web application."""
     return send_from_directory(app.root_path, 'aluliu.html')
 
 
@@ -197,9 +219,18 @@ def register_alumni():
             "registrationDate": datetime.now()
         }
 
-        alumni_collection.insert_one(new_alumni)
-        
-        return jsonify({"msg": "Registration successful! You can now log in."}), 201
+        insert_result = alumni_collection.insert_one(new_alumni)
+        token_payload = {
+            'user_id': str(insert_result.inserted_id),
+            'email': email,
+            'exp': datetime.utcnow() + timedelta(days=1)
+        }
+        token = jwt.encode(token_payload, app.config['SECRET_KEY'], algorithm='HS256')
+
+        return jsonify({
+            "msg": "Registration successful! Welcome to your Alumni Sathi dashboard.",
+            "token": token
+        }), 201
 
     except Exception as e:
         print(f"Error during registration: {e}")
@@ -385,19 +416,66 @@ def create_mentorship_program(current_alumni):
     return jsonify({"msg": "Mentorship offer added successfully."}), 201
 
 
+@app.route('/api/mentorship/bookings', methods=['GET'])
+def get_mentorship_bookings():
+    return jsonify(collection_items(bookings_collection, "createdAt", -1, demo_bookings)), 200
+
+
 @app.route('/api/mentorship/request', methods=['POST'])
 @token_required
 def request_mentorship_session(current_alumni):
     data = request.json or {}
     mentor_name = data.get("mentorName", "Mentor")
     expertise = data.get("expertise", "Career")
+    slot = data.get("slot", "Next Available Slot")
+    topic = data.get("topic", "1:1 Career Guidance")
+    bookings_collection.insert_one({
+        "mentorName": mentor_name,
+        "expertise": expertise,
+        "slot": slot,
+        "topic": topic,
+        "menteeName": current_alumni.get("fullName", "Alumnus"),
+        "menteeId": str(current_alumni["_id"]),
+        "status": "Confirmed",
+        "createdAt": datetime.now(),
+    })
     notifications_collection.insert_one({
-        "message": f"{current_alumni.get('fullName', 'An alumnus')} requested a 1:1 mentorship session with {mentor_name} ({expertise}).",
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} booked a 1:1 session with {mentor_name} ({slot}).",
         "type": "🎓 Mentorship",
         "createdAt": datetime.now(),
         "userId": str(current_alumni["_id"]),
     })
-    return jsonify({"msg": f"Mentorship request submitted to {mentor_name}! They will be notified."}), 201
+    return jsonify({"msg": f"1:1 mentorship session booked with {mentor_name} ({slot})!"}), 201
+
+
+@app.route('/api/chat/messages', methods=['GET'])
+def get_chat_messages():
+    channel = request.args.get('channel', '').strip()
+    query = {"channel": channel} if channel else {}
+    items = collection_items(chat_collection, "createdAt", 1, demo_chat, query=query)
+    if channel and not items:
+        items = [serialize_document(item) for item in demo_chat() if item.get("channel") == channel]
+    return jsonify(items), 200
+
+
+@app.route('/api/chat/messages', methods=['POST'])
+@token_required
+def post_chat_message(current_alumni):
+    data = request.json or {}
+    channel = (data.get("channel") or "alumni-lounge").strip()
+    message = (data.get("message") or "").strip()
+    if not message:
+        return jsonify({"msg": "Message cannot be empty."}), 400
+    doc = {
+        "channel": channel,
+        "senderName": current_alumni.get("fullName", "Alumnus"),
+        "senderRole": f"Class of {current_alumni.get('graduationYear', 'N/A')} • {current_alumni.get('industry', 'Alumni')}",
+        "senderId": str(current_alumni["_id"]),
+        "message": message,
+        "createdAt": datetime.now(),
+    }
+    chat_collection.insert_one(doc)
+    return jsonify({"msg": "Message sent.", "item": serialize_document(doc)}), 201
 
 
 @app.route('/api/achievements', methods=['GET'])
@@ -574,30 +652,67 @@ def get_all_jobs():
     return jsonify(jobs_list), 200
 
 
+def parse_event_date(raw_value):
+    text = str(raw_value or '').strip()
+    if not text:
+        return None
+    if text.endswith('Z'):
+        text = text[:-1]
+    for fmt in ('%Y-%m-%dT%H:%M:%S.%f', '%Y-%m-%dT%H:%M:%S', '%Y-%m-%dT%H:%M', '%Y-%m-%d'):
+        try:
+            return datetime.strptime(text, fmt)
+        except ValueError:
+            continue
+    try:
+        return datetime.fromisoformat(text)
+    except ValueError:
+        return None
+
+
 # --- 5. EVENTS ROUTES (Events & Reunions) ---
 @app.route('/api/events', methods=['POST'])
 @token_required
 def create_event(current_alumni):
-    data = request.json
+    data = request.json or {}
     required_fields = ['title', 'date', 'location']
-    if not all(field in data for field in required_fields):
+    if not all(data.get(field) for field in required_fields):
         return jsonify({"msg": "Missing required event details (Title, Date, Location)."}), 400
-    
-    try:
-        event_date = datetime.strptime(data.get('date'), '%Y-%m-%dT%H:%M:%S.%fZ')
-    except:
-        return jsonify({"msg": "Invalid date format. Use ISO 8601 (e.g., 2025-12-31T10:00:00.000Z)."}), 400
+
+    event_date = parse_event_date(data.get('date'))
+    if not event_date:
+        return jsonify({"msg": "Invalid date format. Please select a valid date and time."}), 400
 
     new_event = {
         "title": data.get('title'),
         "date": event_date,
         "location": data.get('location'),
         "description": data.get('description', 'No description provided.'),
-        "postedBy": str(current_alumni['_id']), 
+        "postedBy": current_alumni.get('fullName', str(current_alumni['_id'])),
+        "postedById": str(current_alumni['_id']),
         "postDate": datetime.now()
     }
     events_collection.insert_one(new_event)
+    notifications_collection.insert_one({
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} scheduled an event: {data.get('title')} at {data.get('location')}.",
+        "type": "📅 Upcoming Event",
+        "createdAt": datetime.now(),
+        "userId": str(current_alumni["_id"]),
+    })
     return jsonify({"msg": "Event posted successfully."}), 201
+
+
+@app.route('/api/events/rsvp', methods=['POST'])
+@token_required
+def rsvp_event(current_alumni):
+    data = request.json or {}
+    event_title = data.get('title', 'Alumni Event')
+    notifications_collection.insert_one({
+        "message": f"{current_alumni.get('fullName', 'An alumnus')} confirmed RSVP for '{event_title}'.",
+        "type": "📅 Event RSVP",
+        "createdAt": datetime.now(),
+        "userId": str(current_alumni["_id"]),
+    })
+    return jsonify({"msg": f"RSVP confirmed for '{event_title}'!"}), 201
 
 
 @app.route('/api/events', methods=['GET'])

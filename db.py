@@ -292,6 +292,54 @@ def initial_seed_data():
                 "postDate": now,
             },
         ],
+        "chat": [
+            {
+                "channel": "alumni-lounge",
+                "senderName": "Priya Sharma",
+                "senderRole": "Class of 2018 • CampusBridge",
+                "message": "Welcome to the Alumni Lounge! Drop your city or batch if you are open for coffee chats this week.",
+                "createdAt": now - timedelta(minutes=45),
+            },
+            {
+                "channel": "alumni-lounge",
+                "senderName": "Rahul Verma",
+                "senderRole": "Class of 2020 • Nexa Tech",
+                "message": "Happy to review backend & DevOps resumes for final-year students today.",
+                "createdAt": now - timedelta(minutes=18),
+            },
+            {
+                "channel": "career-referrals",
+                "senderName": "Ananya Deshmukh",
+                "senderRole": "Class of 2019 • GrowthX",
+                "message": "Our Product Operations Analyst role is still accepting referrals. Ping me or request from Career Hub!",
+                "createdAt": now - timedelta(minutes=30),
+            },
+            {
+                "channel": "mentors-desk",
+                "senderName": "Dr. Kavita Rao",
+                "senderRole": "Research & MS/PhD Mentor",
+                "message": "SOP review slots are open for Saturday 4–6 PM. Book via the 1:1 Mentorship tab.",
+                "createdAt": now - timedelta(minutes=25),
+            },
+        ],
+        "bookings": [
+            {
+                "mentorName": "Priya Sharma",
+                "expertise": "Frontend Architecture & React",
+                "slot": "Sat, 11:00 AM IST",
+                "topic": "Portfolio & UI System Review",
+                "status": "Confirmed",
+                "createdAt": now - timedelta(days=1),
+            },
+            {
+                "mentorName": "Dr. Kavita Rao",
+                "expertise": "Higher Studies & MS Admissions",
+                "slot": "Sun, 4:30 PM IST",
+                "topic": "Statement of Purpose Walkthrough",
+                "status": "Pending",
+                "createdAt": now - timedelta(hours=5),
+            },
+        ],
     }
 
 
@@ -324,6 +372,8 @@ def use_demo_database(reason):
     notifications = InMemoryCollection([deepcopy(x) for x in seed_data["notifications"]], name="notifications")
     privacy = InMemoryCollection(name="privacy")
     referrals = InMemoryCollection(name="referrals")
+    chat = InMemoryCollection([deepcopy(x) for x in seed_data["chat"]], name="chat")
+    bookings = InMemoryCollection([deepcopy(x) for x in seed_data["bookings"]], name="bookings")
 
     return (
         alumni,
@@ -337,6 +387,8 @@ def use_demo_database(reason):
         notifications,
         privacy,
         referrals,
+        chat,
+        bookings,
     )
 
 
@@ -357,6 +409,8 @@ try:
     notifications_collection = db.notifications
     privacy_collection = db.privacy
     referrals_collection = db.referrals
+    chat_collection = db.chat
+    bookings_collection = db.bookings
 
     # Automatically seed empty collections with frontend-matching documents
     seed_database_if_empty({
@@ -368,6 +422,8 @@ try:
         "giving": giving_collection,
         "notifications": notifications_collection,
         "events": events_collection,
+        "chat": chat_collection,
+        "bookings": bookings_collection,
     })
 
 except Exception as exc:
@@ -383,4 +439,6 @@ except Exception as exc:
         notifications_collection,
         privacy_collection,
         referrals_collection,
+        chat_collection,
+        bookings_collection,
     ) = use_demo_database(exc)

@@ -3,3481 +3,724 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alumni Sathi - Connect & Grow Together</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Animated Background Particles */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 15s infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-100px) rotate(180deg); }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 1rem 2rem;
-            z-index: 1000;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        nav.scrolled .nav-link {
-            color: #667eea;
-        }
-        
-        /* NEW: User name style (Black & Bold on scroll) */
-        nav.scrolled #userStatus {
-            color: black;
-        }
-        nav.scrolled #userStatus button {
-            color: #667eea;
-            border-color: #667eea;
-        }
-        nav.scrolled #userStatus button:hover {
-            background: #667eea;
-            color: white;
-        }
-        /* --- End new style --- */
-
-
-        nav.scrolled .logo {
-            color: #667eea;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: white;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-link {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: white;
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        .nav-link:hover {
-            transform: translateY(-2px);
-        }
-        
-        /* NEW: User Status and Logout Button Style */
-        #userStatus {
-            color: white;
-            font-weight: 700; /* BOLD FONT */
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        
-        #userStatus button {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid white;
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 700;
-            transition: background 0.3s, color 0.3s;
-        }
-        
-        #userStatus button:hover {
-            background: white;
-            color: #667eea;
-        }
-
-        /* Hero Section */
-        .hero {
-            position: relative;
-            z-index: 1;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            padding-top: 80px;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            animation: fadeInUp 1s ease;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            color: white;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 2rem;
-            line-height: 1.6;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: white;
-            color: #667eea;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            color: #667eea;
-            transform: translateY(-3px);
-        }
-
-        /* Features Section */
-        .features, .jobs, .events-section {
-            position: relative;
-            z-index: 1;
-            padding: 5rem 2rem;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-        }
-        
-        .jobs, .events-section {
-             background: rgba(255, 255, 255, 0.1);
-        }
-
-        .features-container, .jobs-container, .events-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            color: white;
-            margin-bottom: 3rem;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            cursor: pointer;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .feature-card:hover .feature-icon {
-            animation: spin 0.5s ease;
-        }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .feature-card h3 {
-            color: white;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .feature-card p {
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.6;
-        }
-
-        /* Stats Section */
-        .stats {
-            position: relative;
-            z-index: 1;
-            padding: 4rem 2rem;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .stats-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            text-align: center;
-        }
-
-        .stat-item {
-            color: white;
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-label {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-        
-        /* NEW: Dynamic Content Cards (Jobs/Events) */
-        .dynamic-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .job-card, .event-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 1.5rem;
-            color: white;
-            transition: transform 0.3s;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .job-card:hover, .event-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.15);
-        }
-        
-        .job-card h3, .event-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
-            color: #a4c6ff;
-        }
-        
-        .job-card p, .event-card p {
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-        /* --- End new style --- */
-
-        /* ========================================================
-           MODERN FEATURE WORKSPACE DESIGN SYSTEM
-           ======================================================== */
-        .feature-workspace {
-            position: relative;
-            z-index: 1;
-            padding: 5rem 1.5rem;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(30, 27, 75, 0.5) 100%);
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .workspace-container {
-            max-width: 1240px;
-            margin: 0 auto;
-        }
-
-        .ws-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.4rem 1.1rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #ffffff;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .ws-subtitle {
-            max-width: 720px;
-            margin: 0.8rem auto 2.2rem;
-            color: rgba(255, 255, 255, 0.88);
-            font-size: 1.05rem;
-            line-height: 1.6;
-            text-align: center;
-        }
-
-        .feature-tabs-wrapper {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 2.2rem;
-            overflow-x: auto;
-            padding: 0.5rem 0.25rem;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .feature-tabs {
-            display: inline-flex;
-            gap: 0.45rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.28);
-            padding: 0.45rem;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(14px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-        }
-
-        .feature-tab {
-            border: none;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.85);
-            padding: 0.7rem 1.2rem;
-            border-radius: 999px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.92rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-            text-decoration: none;
-            outline: none;
-        }
-
-        .feature-tab:hover {
-            background: rgba(255, 255, 255, 0.16);
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        .feature-tab.active {
-            background: #ffffff;
-            color: #4338ca;
-            font-weight: 700;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(255, 255, 255, 0.4);
-            transform: translateY(-1px);
-        }
-
-        .workspace-panel {
-            display: none;
-        }
-
-        .workspace-panel.active {
-            display: block;
-            animation: wsFadeIn 0.35s ease forwards;
-        }
-
-        @keyframes wsFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Panel Header Strip */
-        .panel-header-strip {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.2rem;
-            margin-bottom: 2rem;
-            padding: 1.3rem 1.8rem;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 20px;
-            backdrop-filter: blur(14px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-        }
-
-        .panel-info {
-            display: flex;
-            align-items: center;
-            gap: 1.1rem;
-        }
-
-        .panel-icon-wrap {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            flex-shrink: 0;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-        }
-
-        .panel-heading {
-            color: #ffffff;
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin-bottom: 0.25rem;
-            letter-spacing: -0.01em;
-        }
-
-        .panel-subheading {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.9rem;
-            margin: 0;
-            line-height: 1.4;
-        }
-
-        .panel-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            flex-wrap: wrap;
-        }
-
-        .ws-search-box {
-            position: relative;
-            display: flex;
-            align-items: center;
-            min-width: 260px;
-        }
-
-        .ws-search-icon {
-            position: absolute;
-            left: 0.95rem;
-            pointer-events: none;
-            opacity: 0.75;
-            font-size: 0.9rem;
-        }
-
-        .ws-search-input {
-            width: 100%;
-            padding: 0.65rem 1rem 0.65rem 2.5rem;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(0, 0, 0, 0.28);
-            color: #ffffff;
-            font-size: 0.88rem;
-            outline: none;
-            transition: all 0.2s ease;
-        }
-
-        .ws-search-input:focus {
-            border-color: #ffffff;
-            background: rgba(0, 0, 0, 0.42);
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
-        }
-
-        .ws-quick-action-btn {
-            padding: 0.65rem 1.25rem;
-            border-radius: 999px;
-            border: none;
-            background: #ffffff;
-            color: #4338ca;
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .ws-quick-action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-            background: #f8fafc;
-        }
-
-        /* 2-Column Systematic Layout */
-        .workspace-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
-            gap: 2rem;
-            align-items: start;
-        }
-
-        .feature-main-column {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .feature-side-column {
-            position: relative;
-        }
-
-        .feature-card-list {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-
-        /* Modern Glass Card */
-        .data-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 18px;
-            padding: 1.5rem;
-            color: #ffffff;
-            backdrop-filter: blur(14px);
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
-        }
-
-        .data-card:hover {
-            transform: translateY(-3px);
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.35);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-        }
-
-        .data-card-header {
-            display: flex;
-            align-items: center;
-            gap: 0.95rem;
-            margin-bottom: 0.9rem;
-        }
-
-        .avatar-circle {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #a78bfa, #6366f1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
-            flex-shrink: 0;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .data-card-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.25rem;
-            line-height: 1.3;
-        }
-
-        .data-card-subtitle {
-            font-size: 0.88rem;
-            color: rgba(255, 255, 255, 0.8);
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            flex-wrap: wrap;
-        }
-
-        .badge-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.28rem 0.7rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.12);
-            color: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            white-space: nowrap;
-        }
-
-        .badge-pill.success {
-            background: rgba(52, 211, 153, 0.2);
-            color: #a7f3d0;
-            border-color: rgba(52, 211, 153, 0.35);
-        }
-
-        .data-card-body {
-            font-size: 0.93rem;
-            color: rgba(255, 255, 255, 0.86);
-            line-height: 1.6;
-            margin: 0.85rem 0;
-        }
-
-        .tag-row {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-top: 0.9rem;
-        }
-
-        .tag {
-            padding: 0.35rem 0.7rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.95);
-        }
-
-        .data-card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.85rem;
-            margin-top: 1rem;
-            padding-top: 0.95rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            flex-wrap: wrap;
-        }
-
-        /* Modern Labeled Form Card */
-        .feature-form {
-            position: sticky;
-            top: 95px;
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 22px;
-            padding: 1.8rem;
-            color: #ffffff;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.22);
-            transition: all 0.3s ease;
-        }
-
-        .form-header-box {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.4rem;
-            padding-bottom: 1.2rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        .form-badge-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #818cf8, #4f46e5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
-            flex-shrink: 0;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .form-title {
-            font-size: 1.22rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.25rem;
-            letter-spacing: -0.01em;
-        }
-
-        .form-desc {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.78);
-            line-height: 1.4;
-            margin: 0;
-        }
-
-        .form-group {
-            margin-bottom: 1.15rem;
-        }
-
-        .form-row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.85rem;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: rgba(255, 255, 255, 0.92);
-            margin-bottom: 0.45rem;
-        }
-
-        .form-label .required {
-            color: #f87171;
-            margin-left: 2px;
-        }
-
-        .label-icon {
-            margin-right: 0.35rem;
-            opacity: 0.9;
-        }
-
-        .ws-input,
-        .ws-textarea,
-        .ws-select,
-        .feature-form input,
-        .feature-form textarea,
-        .feature-form select {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            background: rgba(0, 0, 0, 0.26);
-            color: #ffffff;
-            font-size: 0.92rem;
-            font-family: inherit;
-            transition: all 0.2s ease;
-            outline: none;
-            margin-bottom: 0;
-        }
-
-        .ws-input:focus,
-        .ws-textarea:focus,
-        .ws-select:focus,
-        .feature-form input:focus,
-        .feature-form textarea:focus,
-        .feature-form select:focus {
-            background: rgba(0, 0, 0, 0.42);
-            border-color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
-        }
-
-        .ws-input::placeholder,
-        .ws-textarea::placeholder,
-        .feature-form input::placeholder,
-        .feature-form textarea::placeholder {
-            color: rgba(255, 255, 255, 0.48);
-            font-size: 0.88rem;
-        }
-
-        .ws-textarea,
-        .feature-form textarea {
-            min-height: 110px;
-            resize: vertical;
-            line-height: 1.5;
-        }
-
-        .ws-select option,
-        .feature-form option {
-            background: #1e1b4b;
-            color: #ffffff;
-        }
-
-        .form-info-tip {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.78);
-            background: rgba(255, 255, 255, 0.06);
-            padding: 0.65rem 0.85rem;
-            border-radius: 9px;
-            margin: 1.1rem 0;
-            border-left: 3px solid #818cf8;
-            line-height: 1.45;
-        }
-
-        .btn-workspace-submit {
-            width: 100%;
-            padding: 0.9rem 1.4rem;
-            border-radius: 999px;
-            border: none;
-            background: #ffffff;
-            color: #4338ca;
-            font-weight: 700;
-            font-size: 0.98rem;
-            cursor: pointer;
-            transition: all 0.22s ease;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.55rem;
-        }
-
-        .btn-workspace-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
-            background: #f8fafc;
-            color: #3730a3;
-        }
-
-        .btn-workspace-submit:active {
-            transform: translateY(0);
-        }
-
-        /* Systematic Empty State */
-        .ws-empty-state {
-            grid-column: 1 / -1;
-            background: rgba(255, 255, 255, 0.06);
-            border: 2px dashed rgba(255, 255, 255, 0.24);
-            border-radius: 18px;
-            padding: 3rem 1.8rem;
-            text-align: center;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.85rem;
-        }
-
-        .ws-empty-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.9rem;
-            margin-bottom: 0.3rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .ws-empty-state h4 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin: 0;
-        }
-
-        .ws-empty-state p {
-            font-size: 0.92rem;
-            color: rgba(255, 255, 255, 0.78);
-            max-width: 440px;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        @media (max-width: 980px) {
-            .workspace-layout {
-                grid-template-columns: 1fr;
-            }
-            .feature-form {
-                position: static;
-            }
-            .panel-header-strip {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .panel-actions {
-                width: 100%;
-            }
-            .ws-search-box {
-                flex: 1;
-                min-width: 0;
-            }
-        }
-
-
-        /* Testimonials Section */
-        .testimonials {
-            position: relative;
-            z-index: 1;
-            padding: 5rem 2rem;
-        }
-
-        .testimonial-slider {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .testimonial {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 3rem;
-            margin: 0 auto;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .testimonial-text {
-            font-size: 1.2rem;
-            color: white;
-            margin-bottom: 1.5rem;
-            font-style: italic;
-            line-height: 1.8;
-        }
-
-        .testimonial-author {
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .testimonial-role {
-            color: rgba(255, 255, 255, 0.7);
-            margin-top: 0.5rem;
-        }
-
-        /* Contact Section (Original section is now empty) */
-        .contact {
-             /* We keep the padding to not break layout, but content is gone */
-            padding: 5rem 2rem;
-        }
-        
-        /* NEW: Styles for Tabbed Auth Forms */
-        .auth-forms {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 3rem;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            width: 100%;
-            max-width: 600px; /* Set a max-width for the form */
-        }
-        
-        .tab-buttons {
-            display: flex;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-        }
-        
-        .tab-button {
-            flex-grow: 1;
-            padding: 0.75rem 0;
-            color: rgba(255, 255, 255, 0.7);
-            font-weight: 600;
-            cursor: pointer;
-            transition: color 0.3s;
-            text-align: center; /* Ensure text is centered */
-        }
-        
-        .tab-button.active {
-            color: white;
-            border-bottom: 2px solid white;
-        }
-        
-        .form-content {
-            display: none;
-        }
-        
-        .form-content.active {
-            display: block;
-        }
-        /* --- End new style --- */
-
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            color: white;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: white;
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-        
-        /* NEW: Utility to hide elements */
-        .hidden {
-            display: none !important;
-        }
-        
-        
-        /* NEW: MODAL STYLES */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(5px);
-            z-index: 2000;
-            display: none; /* Hidden by default */
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .modal-overlay.visible {
-            display: flex;
-            opacity: 1;
-        }
-        
-        .modal-content {
-            position: relative;
-            animation: fadeInModal 0.4s ease;
-        }
-        
-        @keyframes fadeInModal {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-        
-        .modal-close-btn {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            font-size: 2rem;
-            color: white;
-            cursor: pointer;
-            transition: transform 0.2s;
-            z-index: 2001; /* Above auth-forms */
-        }
-        
-        .modal-close-btn:hover {
-            transform: scale(1.2);
-        }
-        
-        /* --- END NEW MODAL STYLES --- */
-
-
-        /* Footer */
-        footer {
-            position: relative;
-            z-index: 1;
-            background: rgba(0, 0, 0, 0.3);
-            color: white;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .social-link {
-            color: white;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .social-link:hover {
-            transform: translateY(-5px) scale(1.2);
-        }
-
-        /* Scroll to Top Button */
-        .scroll-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-            z-index: 1000;
-        }
-
-        .scroll-top:hover {
-            background: white;
-            color: #667eea;
-            transform: translateY(-5px);
-        }
-
-        .scroll-top.visible {
-            display: flex;
-        }
-
-        /* Mobile Menu */
-        .mobile-menu-btn {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            z-index: 1001;
-        }
-
-        .mobile-menu-btn span {
-            width: 25px;
-            height: 3px;
-            background: white;
-            transition: all 0.3s ease;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                height: 100vh;
-                background: rgba(102, 126, 234, 0.95);
-                backdrop-filter: blur(10px);
-                flex-direction: column;
-                padding: 5rem 2rem;
-                transition: right 0.3s ease;
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .mobile-menu-btn {
-                display: flex;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-            
-            /* Make auth form padding smaller on mobile */
-            .auth-forms {
-                padding: 2rem 1.5rem;
-            }
-            .modal-close-btn {
-                top: 0.5rem;
-                right: 1rem;
-            }
-        }
-
-        /* Loading Animation */
-        .loading {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease;
-        }
-
-        .loading.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .loader {
-            width: 50px;
-            height: 50px;
-            border: 5px solid rgba(255, 255, 255, 0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-    </style>
+    <title>Alumni Sathi — Alumni Network &amp; Career Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
 </head>
 <body>
-    <div class="loading" id="loading">
-        <div class="loader"></div>
+    <!-- =========================================================
+         GUEST SHELL: Focused Landing Hero + Role Preview
+         ========================================================= -->
+    <div id="guestShell">
+        <header class="guest-topbar">
+            <div class="guest-topbar-inner">
+                <a href="#/home" class="brand">
+                    <span class="brand-mark" aria-hidden="true">🎓</span>
+                    <span>Alumni Sathi</span>
+                </a>
+                <div style="display:flex; align-items:center; gap:0.6rem;">
+                    <button class="icon-btn" data-theme-toggle onclick="AlumniApp.toggleTheme()" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">🌙</button>
+                    <button class="btn btn-secondary btn-sm" onclick="AlumniApp.openAuthModal('login')">Sign In</button>
+                    <button class="btn btn-primary btn-sm" onclick="AlumniApp.openAuthModal('register')">Join Network</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="guest-container">
+            <section class="guest-hero">
+                <div>
+                    <div class="eyebrow">🎓 Alumni &amp; Career Community</div>
+                    <h1>Calm, focused networking for <span>lifelong alumni growth.</span></h1>
+                    <p>
+                        Connect with verified batchmates, book 1:1 mentorship sessions, chat in real time, and access warm company referrals inside an eye-comfortable, low-footprint workspace.
+                    </p>
+                    <div class="guest-cta-row">
+                        <button class="btn btn-primary" onclick="AlumniApp.openAuthModal('register')">Create Account &amp; Enter App</button>
+                        <button class="btn btn-secondary" onclick="AlumniApp.openAuthModal('login')">Member Sign In</button>
+                    </div>
+                    <div class="guest-metrics">
+                        <div class="metric-item">
+                            <strong id="guestStatAlumni">120+</strong>
+                            <span>Active Alumni</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong id="guestStatJobs">3+</strong>
+                            <span>Hiring Teams</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong id="guestStatEvents">2+</strong>
+                            <span>Upcoming Reunions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="role-preview-panel">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                        <strong style="font-size:0.9rem; color:var(--primary);">Interactive Role Preview</strong>
+                        <span class="badge badge-accent">Choose Your View</span>
+                    </div>
+                    <div class="role-pills">
+                        <button class="role-pill active" data-role-preview="student" onclick="AlumniApp.renderRolePreview('student')">Student</button>
+                        <button class="role-pill" data-role-preview="alumni" onclick="AlumniApp.renderRolePreview('alumni')">Alumni</button>
+                        <button class="role-pill" data-role-preview="mentor" onclick="AlumniApp.renderRolePreview('mentor')">Mentor</button>
+                        <button class="role-pill" data-role-preview="recruiter" onclick="AlumniApp.renderRolePreview('recruiter')">Referrer</button>
+                    </div>
+                    <div id="rolePreviewContent"></div>
+                </div>
+            </section>
+
+            <section class="guest-features-section">
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
+                    <div>
+                        <h2 style="font-size:1.35rem; font-weight:700;">Inside the 3-Column Member Workspace</h2>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">Sign in or register to unlock dedicated sidebar views for every workflow.</p>
+                    </div>
+                    <button class="btn btn-soft btn-sm" onclick="AlumniApp.openAuthModal('login')">Sign In to Explore →</button>
+                </div>
+                <div class="guest-features-grid">
+                    <div class="card">
+                        <strong style="display:block; margin-bottom:0.35rem;">🏡 Home Feed &amp; Placement Stories</strong>
+                        <p style="font-size:0.86rem; color:var(--text-muted);">Live updates, alumni achievements, and inspiring placement journeys.</p>
+                    </div>
+                    <div class="card">
+                        <strong style="display:block; margin-bottom:0.35rem;">🎓 1:1 Mentorship &amp; Bookings</strong>
+                        <p style="font-size:0.86rem; color:var(--text-muted);">Reserve dedicated 30-minute review slots and track upcoming sessions.</p>
+                    </div>
+                    <div class="card">
+                        <strong style="display:block; margin-bottom:0.35rem;">💬 Real-Time Channel Chat</strong>
+                        <p style="font-size:0.86rem; color:var(--text-muted);">Collaborate in alumni lounges, referral desks, and mentor rooms.</p>
+                    </div>
+                    <div class="card">
+                        <strong style="display:block; margin-bottom:0.35rem;">💼 Career &amp; Company Prep</strong>
+                        <p style="font-size:0.86rem; color:var(--text-muted);">Request internal referrals and study alumni-written company prep notes.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 
-    <div class="particles" id="particles"></div>
-
-    <nav id="nav">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                🎓 Alumni Sathi
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#features" class="nav-link">Features</a></li>
-                <li><a href="#jobs" class="nav-link">Jobs</a></li>
-                <li><a href="#events" class="nav-link">Events</a></li>
-                <li><a href="#stats" class="nav-link">Stats</a></li>
-                <li><a href="#testimonials" class="nav-link">Stories</a></li>
-                <li><a href="#contact" class="nav-link" id="navConnectLink">Connect</a></li>
-            </ul>
-            <div class="header-actions">
-                <div class="notification-bell" onclick="showNotifications()">
-                    🔔
-                    <span class="notification-badge">5</span>
-                </div>
-            
-            <div id="userStatus" style="display: none;">
-                <span id="userNameDisplay"></span>
-                <button onclick="logoutUser()">Logout</button>
-            </div>
-            
-            <div class="mobile-menu-btn" id="mobileMenuBtn">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Welcome to Alumni Sathi</h1>
-            <p>Connect, Collaborate, and Grow with your alma mater community. Build lasting relationships, explore opportunities, and give back to your institution.</p>
-            <div class="cta-buttons">
-                <a href="#contact" class="btn btn-primary" id="joinNetworkBtn">Join Network</a>
-                <a href="#jobs" class="btn btn-secondary">Find Jobs</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="features" id="features">
-        <div class="features-container">
-            <h2 class="section-title">Powerful Features for Alumni Engagement</h2>
-            <div class="features-grid">
-                <div class="feature-card" data-feature="networking">
-                    <div class="feature-icon">👥</div>
-                    <h3>Smart Networking</h3>
-                    <p>Connect with alumni based on interests, location, industry, and graduation year. Build meaningful professional relationships.</p>
-                </div>
-                <div class="feature-card" data-feature="career">
-                    <div class="feature-icon">💼</div>
-                    <h3>Career Hub</h3>
-                    <p>Access exclusive job postings, mentorship programs, and career guidance from successful alumni in your field.</p>
-                </div>
-                <div class="feature-card" data-feature="knowledge">
-                    <div class="feature-icon">📚</div>
-                    <h3>Knowledge Sharing</h3>
-                    <p>Participate in webinars, workshops, and discussions. Share your expertise and learn from others.</p>
-                </div>
-                <div class="feature-card" data-feature="events">
-                    <div class="feature-icon">🎯</div>
-                    <h3>Events & Reunions</h3>
-                    <p>Stay updated on alumni events, reunions, and networking meetups. Never miss an opportunity to reconnect.</p>
-                </div>
-                <div class="feature-card" data-feature="achievements">
-                    <div class="feature-icon">🏆</div>
-                    <h3>Achievement Board</h3>
-                    <p>Celebrate and showcase alumni achievements, awards, and milestones. Inspire the next generation.</p>
-                </div>
-                <div class="feature-card" data-feature="giving">
-                    <div class="feature-icon">💝</div>
-                    <h3>Give Back</h3>
-                    <p>Support your institution through donations, scholarships, and mentoring current students.</p>
-                </div>
-                <div class="feature-card" data-feature="notifications">
-                    <div class="feature-icon">🔔</div>
-                    <h3>Smart Notifications</h3>
-                    <p>Get personalized updates about opportunities, events, and connections relevant to your interests.</p>
-                </div>
-                <div class="feature-card" data-feature="mobile">
-                    <div class="feature-icon">📱</div>
-                    <h3>Mobile Ready</h3>
-                    <p>Access the platform anywhere, anytime. Stay connected on the go with our responsive design.</p>
-                </div>
-                <div class="feature-card" data-feature="privacy">
-                    <div class="feature-icon">🔒</div>
-                    <h3>Privacy First</h3>
-                    <p>Control your profile visibility and data. Your privacy and security are our top priorities.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="feature-workspace" id="feature-workspace">
-        <div class="workspace-container">
-            <div style="text-align: center; margin-bottom: 2.2rem;">
-                <div class="ws-badge">✨ ALUMNI COLLABORATION PLATFORM</div>
-                <h2 class="section-title" style="margin-bottom: 0.6rem;">Alumni Sathi Feature Workspace</h2>
-                <p class="ws-subtitle">Empowering alumni and students to exchange career opportunities, build meaningful mentorships, share domain knowledge, and grow together.</p>
+    <!-- =========================================================
+         LOGGED-IN 3-COLUMN APP SHELL
+         ========================================================= -->
+    <div id="appShell" class="hidden">
+        <!-- Top Bar -->
+        <header class="app-topbar">
+            <div class="topbar-left">
+                <button class="icon-btn sidebar-toggle-btn" onclick="AlumniApp.toggleSidebarMobile()" aria-label="Toggle Navigation Sidebar">☰</button>
+                <a href="#/feed" class="brand" onclick="AlumniApp.activateSidebarTab('feed'); return false;">
+                    <span class="brand-mark" aria-hidden="true">🎓</span>
+                    <span>Alumni Sathi</span>
+                </a>
             </div>
 
-            <div class="feature-tabs-wrapper">
-                <div class="feature-tabs" role="tablist">
-                    <button class="feature-tab active" data-panel="networking"><span>🤝</span> Smart Networking</button>
-                    <button class="feature-tab" data-panel="career"><span>💼</span> Career Hub</button>
-                    <button class="feature-tab" data-panel="knowledge"><span>💡</span> Knowledge Sharing</button>
-                    <button class="feature-tab" data-panel="mentorship"><span>🎓</span> Mentorship</button>
-                    <button class="feature-tab" data-panel="achievements"><span>🏆</span> Achievement Board</button>
-                    <button class="feature-tab" data-panel="giving"><span>💝</span> Give Back</button>
-                    <button class="feature-tab" data-panel="notifications"><span>🔔</span> Notifications</button>
-                    <button class="feature-tab" data-panel="privacy"><span>🔒</span> Privacy</button>
-                </div>
+            <div class="global-search-wrap">
+                <span class="global-search-icon">🔍</span>
+                <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search alumni, companies, jobs, mentors..." oninput="AlumniApp.handleGlobalSearch(this.value)" onfocus="AlumniApp.handleGlobalSearch(this.value)">
+                <div class="search-dropdown hidden" id="globalSearchDropdown"></div>
             </div>
 
-            <!-- 1. SMART NETWORKING -->
-            <div class="workspace-panel active" id="panel-networking">
-                <div class="panel-header-strip">
-                    <div class="panel-info">
-                        <div class="panel-icon-wrap">🤝</div>
-                        <div>
-                            <h3 class="panel-heading">Smart Networking Directory</h3>
-                            <p class="panel-subheading">Discover and connect with verified alumni across batches, roles, and locations.</p>
+            <div class="topbar-right">
+                <div class="dropdown-anchor">
+                    <button class="icon-btn" onclick="AlumniApp.toggleDropdown('notifDropdown')" aria-label="Notifications" title="Notifications">
+                        <span>🔔</span>
+                        <span class="notif-badge" id="topNotifBadge">0</span>
+                    </button>
+                    <div class="dropdown-menu hidden" id="notifDropdown">
+                        <div class="dropdown-header">
+                            <span>Notifications</span>
+                            <button class="btn btn-soft btn-sm" onclick="AlumniApp.activateSidebarTab('feed'); AlumniApp.toggleDropdown('notifDropdown');">View Feed</button>
                         </div>
-                    </div>
-                    <div class="panel-actions">
-                        <div class="ws-search-box">
-                            <span class="ws-search-icon">🔍</span>
-                            <input type="text" class="ws-search-input" id="networkingSearchInput" placeholder="Search by name, industry, city..." oninput="filterNetworking(this.value)">
-                        </div>
+                        <div class="notif-dropdown-list" id="notifDropdownList"></div>
                     </div>
                 </div>
 
-                <div class="workspace-layout">
-                    <div class="feature-main-column">
-                        <div class="feature-card-list" id="networkingList"></div>
-                    </div>
-                    <div class="feature-side-column">
-                        <div class="feature-form">
-                            <div class="form-header-box">
-                                <div class="form-badge-icon">👤</div>
-                                <div>
-                                    <h3 class="form-title">Improve Your Matches</h3>
-                                    <p class="form-desc">Keep your industry and location current for better networking.</p>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="profileIndustry"><span class="label-icon">🏢</span> Industry</label>
-                                <input class="ws-input" id="profileIndustry" placeholder="e.g. Software Engineering, FinTech">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="profileLocation"><span class="label-icon">📍</span> Location</label>
-                                <input class="ws-input" id="profileLocation" placeholder="e.g. Bengaluru, India">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="profileInterests"><span class="label-icon">🎯</span> Interests (Comma-separated)</label>
-                                <input class="ws-input" id="profileInterests" placeholder="e.g. AI, Startups, Web3, Cloud">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="profileVisibility"><span class="label-icon">👁️</span> Directory Visibility</label>
-                                <select class="ws-select" id="profileVisibility">
-                                    <option value="public">Public: Visible to all alumni</option>
-                                    <option value="private">Private: Hidden from search</option>
-                                </select>
-                            </div>
-                            <div class="form-info-tip">
-                                <span class="tip-icon">✨</span> Updated preferences instantly refine alumni match suggestions.
-                            </div>
-                            <button class="btn-workspace-submit" onclick="saveProfileSettings()">
-                                <span>💾 Save Profile Preferences</span>
-                            </button>
-                        </div>
+                <button class="icon-btn" data-theme-toggle onclick="AlumniApp.toggleTheme()" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">🌙</button>
+
+                <div class="dropdown-anchor">
+                    <button class="user-avatar-btn" onclick="AlumniApp.toggleDropdown('userMenuDropdown')">
+                        <span class="avatar-dot" id="topUserInitial">A</span>
+                        <span class="user-avatar-name" id="topUserName">Member</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">▾</span>
+                    </button>
+                    <div class="dropdown-menu compact hidden" id="userMenuDropdown">
+                        <button class="dropdown-item" onclick="AlumniApp.activateSidebarTab('profile'); AlumniApp.toggleDropdown('userMenuDropdown');">⚙️ My Profile &amp; Privacy</button>
+                        <button class="dropdown-item" onclick="AlumniApp.activateSidebarTab('mentorship'); AlumniApp.toggleDropdown('userMenuDropdown');">🎓 My 1:1 Bookings</button>
+                        <button class="dropdown-item" onclick="AlumniApp.toggleTheme();">🌓 Switch Theme</button>
+                        <button class="dropdown-item" style="color:var(--danger-text);" onclick="AlumniApp.logoutUser()">↩️ Sign Out</button>
                     </div>
                 </div>
             </div>
+        </header>
 
-            <!-- 2. CAREER HUB -->
-            <div class="workspace-panel" id="panel-career">
-                <div class="panel-header-strip">
-                    <div class="panel-info">
-                        <div class="panel-icon-wrap">💼</div>
-                        <div>
-                            <h3 class="panel-heading">Career Hub: Opportunities & Referrals</h3>
-                            <p class="panel-subheading">Explore verified job openings shared by alumni or post a referral opening for your team.</p>
-                        </div>
-                    </div>
-                    <div class="panel-actions">
-                        <div class="ws-search-box">
-                            <span class="ws-search-icon">🔍</span>
-                            <input type="text" class="ws-search-input" id="careerSearchInput" placeholder="Filter by title, company, city..." oninput="filterCareerJobs(this.value)">
-                        </div>
-                        <button class="ws-quick-action-btn" onclick="document.getElementById('jobTitle').focus();">
-                            + Post a Job
+        <!-- 3-Column Grid -->
+        <div class="app-grid">
+            <!-- Left Sidebar Navigation -->
+            <aside class="left-sidebar" id="leftSidebar" aria-label="Primary Workspace Navigation">
+                <div class="sidebar-section-label">Workspace</div>
+                <ul class="sidebar-nav">
+                    <li>
+                        <button class="sidebar-link active" data-tab="feed" onclick="AlumniApp.activateSidebarTab('feed')">
+                            <span class="sidebar-link-main"><span>🏡</span><span>Home Feed</span></span>
+                            <span class="sidebar-count" id="countFeed">0</span>
                         </button>
-                    </div>
-                </div>
+                    </li>
+                    <li>
+                        <button class="sidebar-link" data-tab="directory" onclick="AlumniApp.activateSidebarTab('directory')">
+                            <span class="sidebar-link-main"><span>👥</span><span>Mentor &amp; Alumni Directory</span></span>
+                            <span class="sidebar-count" id="countDirectory">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="sidebar-link" data-tab="mentorship" onclick="AlumniApp.activateSidebarTab('mentorship')">
+                            <span class="sidebar-link-main"><span>🎓</span><span>1:1 Mentorship &amp; Bookings</span></span>
+                            <span class="sidebar-count" id="countMentorship">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="sidebar-link" data-tab="chat" onclick="AlumniApp.activateSidebarTab('chat')">
+                            <span class="sidebar-link-main"><span>💬</span><span>Real-Time Chat</span></span>
+                            <span class="badge badge-accent" style="font-size:0.68rem;">Live</span>
+                        </button>
+                    </li>
+                </ul>
 
-                <div class="workspace-layout">
-                    <div class="feature-main-column">
-                        <div class="feature-card-list" id="careerList"></div>
+                <div class="sidebar-section-label" style="margin-top:0.65rem;">Opportunities &amp; Campus</div>
+                <ul class="sidebar-nav">
+                    <li>
+                        <button class="sidebar-link" data-tab="career" onclick="AlumniApp.activateSidebarTab('career')">
+                            <span class="sidebar-link-main"><span>💼</span><span>Career &amp; Referral Hub</span></span>
+                            <span class="sidebar-count" id="countCareer">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="sidebar-link" data-tab="knowledge" onclick="AlumniApp.activateSidebarTab('knowledge')">
+                            <span class="sidebar-link-main"><span>📚</span><span>Knowledge &amp; Company Prep</span></span>
+                            <span class="sidebar-count" id="countKnowledge">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="sidebar-link" data-tab="events" onclick="AlumniApp.activateSidebarTab('events')">
+                            <span class="sidebar-link-main"><span>📅</span><span>Events &amp; Reunions</span></span>
+                            <span class="sidebar-count" id="countEvents">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="sidebar-link" data-tab="profile" onclick="AlumniApp.activateSidebarTab('profile')">
+                            <span class="sidebar-link-main"><span>🔒</span><span>My Profile &amp; Privacy</span></span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="sidebar-footer-card">
+                    <strong style="display:block; color:var(--primary);" id="sidebarUserBatch">Alumni Member</strong>
+                    <span style="color:var(--text-muted);">Clean low-footprint workspace active.</span>
+                </div>
+            </aside>
+
+            <!-- Center Main Workspace (8 Dedicated Full-Page Views) -->
+            <main class="workspace-main">
+                <!-- 1. Home Feed -->
+                <section class="tab-view active" id="tab-feed">
+                    <div class="view-header-card">
+                        <div>
+                            <h1>Home Feed: Updates &amp; Placement Stories</h1>
+                            <p>Live community activity alongside alumni placement milestones and honors.</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="AlumniApp.activateSidebarTab('career')">Browse Referrals →</button>
                     </div>
-                    <div class="feature-side-column">
-                        <form class="feature-form" id="jobPostForm">
-                            <div class="form-header-box">
-                                <div class="form-badge-icon">💼</div>
-                                <div>
-                                    <h3 class="form-title">Post a Job Opening</h3>
-                                    <p class="form-desc">Share openings with talented alumni and students from your alma mater.</p>
-                                </div>
+
+                    <div class="split-workspace">
+                        <div class="stack-list">
+                            <div class="card">
+                                <h2 style="font-size:1.05rem; margin-bottom:0.85rem;">Placement &amp; Achievement Stories</h2>
+                                <div class="stack-list" id="feedStoriesList"></div>
+                            </div>
+                            <div class="card">
+                                <h2 style="font-size:1.05rem; margin-bottom:0.85rem;">Recent Community Updates</h2>
+                                <div class="stack-list" id="feedUpdatesList"></div>
+                            </div>
+                        </div>
+
+                        <form class="card" id="feedMilestoneForm">
+                            <h3 style="font-size:1rem; margin-bottom:0.25rem;">Share a Placement / Story</h3>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.9rem;">Celebrate a new job offer, award, or milestone.</p>
+                            <div class="form-group">
+                                <label class="form-label" for="achName">Alumni Name</label>
+                                <input class="form-control" id="achName" placeholder="e.g. Meera Nair" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="jobTitle"><span class="label-icon">💼</span> Job Title <span class="required">*</span></label>
-                                <input class="ws-input" id="jobTitle" placeholder="e.g. Senior Frontend Engineer" required>
+                                <label class="form-label" for="achYear">Batch Year</label>
+                                <input class="form-control" id="achYear" placeholder="e.g. 2023" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="achTitle">Placement / Milestone Title</label>
+                                <input class="form-control" id="achTitle" placeholder="e.g. Joined Atlassian as SWE" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="achDesc">Story &amp; Advice</label>
+                                <textarea class="form-control" id="achDesc" placeholder="Share preparation tips or key takeaways..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Publish to Feed</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 2. Mentor & Alumni Directory -->
+                <section class="tab-view" id="tab-directory">
+                    <div class="view-header-card">
+                        <div>
+                            <h1>Mentor &amp; Alumni Directory</h1>
+                            <p>Discover verified alumni across industries, graduation batches, and cities.</p>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar">
+                        <input type="text" class="form-control" style="flex:1; min-width:220px;" id="dirSearchInput" placeholder="Search by name, city, company, or interest..." oninput="AlumniApp.filterDirectory()">
+                        <select class="form-control" style="width:auto; min-width:190px;" id="dirIndustryFilter" onchange="AlumniApp.filterDirectory()">
+                            <option value="">All Industries</option>
+                            <option value="software">Software Engineering</option>
+                            <option value="cloud">Cloud &amp; DevOps</option>
+                            <option value="product">Product Management</option>
+                            <option value="cleantech">CleanTech &amp; Energy</option>
+                        </select>
+                    </div>
+                    <div class="stack-list" id="directoryList"></div>
+                </section>
+
+                <!-- 3. 1:1 Mentorship & Bookings -->
+                <section class="tab-view" id="tab-mentorship">
+                    <div class="view-header-card">
+                        <div>
+                            <h1>1:1 Mentorship &amp; Bookings</h1>
+                            <p>Book dedicated 1:1 sessions with alumni mentors or offer your own office hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="split-workspace">
+                        <div class="stack-list">
+                            <h2 style="font-size:1.02rem;">Available Alumni Mentors</h2>
+                            <div class="stack-list" id="mentorshipList"></div>
+                            <h2 style="font-size:1.02rem; margin-top:0.75rem;">My Upcoming 1:1 Bookings</h2>
+                            <div class="stack-list" id="myBookingsList"></div>
+                        </div>
+
+                        <form class="card" id="mentorOfferForm">
+                            <h3 style="font-size:1rem; margin-bottom:0.25rem;">Become a 1:1 Mentor</h3>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.9rem;">List your expertise and weekly availability.</p>
+                            <div class="form-group">
+                                <label class="form-label" for="mentorExpertiseInput">Focus Area</label>
+                                <input class="form-control" id="mentorExpertiseInput" placeholder="e.g. System Design, React, MS Apps" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="mentorAvailInput">Weekly Slot</label>
+                                <input class="form-control" id="mentorAvailInput" placeholder="e.g. Saturdays 5–7 PM IST" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="mentorDescInput">Session Format</label>
+                                <textarea class="form-control" id="mentorDescInput" placeholder="Resume review, mock interviews, career roadmaps..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Publish Mentor Profile</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 4. Real-Time Chat -->
+                <section class="tab-view" id="tab-chat">
+                    <div class="view-header-card">
+                        <div>
+                            <h1>Real-Time Chat</h1>
+                            <p>Live community channels synced with the Alumni Sathi server.</p>
+                        </div>
+                        <span class="badge badge-accent">Auto-syncing every 5s</span>
+                    </div>
+
+                    <div class="chat-shell">
+                        <div class="chat-channels" id="chatChannelList"></div>
+                        <div class="chat-main">
+                            <div class="chat-head">
+                                <div>
+                                    <strong id="chatChannelTitle"># alumni-lounge</strong>
+                                    <div style="font-size:0.8rem; color:var(--text-muted);" id="chatChannelDesc">Open community discussions</div>
+                                </div>
+                                <span class="badge">Live Room</span>
+                            </div>
+                            <div class="chat-messages" id="chatMessagesList"></div>
+                            <form class="chat-composer" id="chatForm">
+                                <input type="text" class="form-control" id="chatMessageInput" placeholder="Write a message to this channel..." required>
+                                <button type="submit" class="btn btn-primary">Send</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Career & Referral Hub -->
+                <section class="tab-view" id="tab-career">
+                    <div class="view-header-card">
+                        <div>
+                            <h1>Career &amp; Referral Hub</h1>
+                            <p>Explore verified alumni openings, request warm referrals, or post roles.</p>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar">
+                        <input type="text" class="form-control" id="careerSearchInput" placeholder="Filter jobs by role, company, or city..." oninput="AlumniApp.filterCareer()">
+                    </div>
+
+                    <div class="split-workspace">
+                        <div class="stack-list" id="careerJobsList"></div>
+
+                        <form class="card" id="jobPostForm">
+                            <h3 style="font-size:1rem; margin-bottom:0.25rem;">Post a Job &amp; Offer Referrals</h3>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.9rem;">Share an opening at your team.</p>
+                            <div class="form-group">
+                                <label class="form-label" for="jobTitleInput">Role Title</label>
+                                <input class="form-control" id="jobTitleInput" placeholder="e.g. Backend Engineer" required>
                             </div>
                             <div class="form-row-2">
                                 <div class="form-group">
-                                    <label class="form-label" for="jobCompany"><span class="label-icon">🏢</span> Company <span class="required">*</span></label>
-                                    <input class="ws-input" id="jobCompany" placeholder="e.g. CampusBridge Labs" required>
+                                    <label class="form-label" for="jobCompanyInput">Company</label>
+                                    <input class="form-control" id="jobCompanyInput" placeholder="e.g. EcoGrid" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label" for="jobLocation"><span class="label-icon">📍</span> Location <span class="required">*</span></label>
-                                    <input class="ws-input" id="jobLocation" placeholder="e.g. Bengaluru / Remote" required>
+                                    <label class="form-label" for="jobLocationInput">Location</label>
+                                    <input class="form-control" id="jobLocationInput" placeholder="e.g. Bengaluru" required>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="jobDescription"><span class="label-icon">📝</span> Description & Requirements <span class="required">*</span></label>
-                                <textarea class="ws-textarea" id="jobDescription" placeholder="Key responsibilities, skills, qualifications, and how alumni can reach out for referrals..." required></textarea>
+                                <label class="form-label" for="jobTypeInput">Type</label>
+                                <select class="form-control" id="jobTypeInput">
+                                    <option value="Full Time / Referral">Full Time / Referral</option>
+                                    <option value="Internship">Internship</option>
+                                    <option value="Contract / Remote">Contract / Remote</option>
+                                </select>
                             </div>
-                            <div class="form-info-tip">
-                                <span class="tip-icon">✨</span> Postings are shared across the Career Network instantly.
+                            <div class="form-group">
+                                <label class="form-label" for="jobDescInput">Role Details</label>
+                                <textarea class="form-control" id="jobDescInput" placeholder="Tech stack, experience, and referral criteria..." required></textarea>
                             </div>
-                            <button class="btn-workspace-submit" type="submit">
-                                <span>🚀 Publish Job Opening</span>
-                            </button>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Publish Opportunity</button>
                         </form>
                     </div>
-                </div>
-            </div>
+                </section>
 
-            <!-- 3. KNOWLEDGE SHARING -->
-            <div class="workspace-panel" id="panel-knowledge">
-                <div class="panel-header-strip">
-                    <div class="panel-info">
-                        <div class="panel-icon-wrap">💡</div>
+                <!-- 6. Knowledge & Company Prep -->
+                <section class="tab-view" id="tab-knowledge">
+                    <div class="view-header-card">
                         <div>
-                            <h3 class="panel-heading">Knowledge & Insights Sharing</h3>
-                            <p class="panel-subheading">Read guides, tech insights, webinars, and interview blueprints contributed by alumni.</p>
+                            <h1>Knowledge &amp; Company Prep</h1>
+                            <p>Interview blueprints, company-specific prep notes, and technical roadmaps.</p>
                         </div>
                     </div>
-                    <div class="panel-actions">
-                        <div class="ws-search-box">
-                            <span class="ws-search-icon">🔍</span>
-                            <input type="text" class="ws-search-input" id="knowledgeSearchInput" placeholder="Filter articles by title or topic..." oninput="filterKnowledge(this.value)">
-                        </div>
-                    </div>
-                </div>
 
-                <div class="workspace-layout">
-                    <div class="feature-main-column">
-                        <div class="feature-card-list" id="knowledgeList"></div>
+                    <div class="filter-bar">
+                        <input type="text" class="form-control" style="flex:1; min-width:220px;" id="knowledgeSearchInput" placeholder="Search prep guides, companies, or topics..." oninput="AlumniApp.filterKnowledge()">
+                        <select class="form-control" style="width:auto; min-width:180px;" id="knowledgeCatFilter" onchange="AlumniApp.filterKnowledge()">
+                            <option value="">All Categories</option>
+                            <option value="career">Career Roadmap</option>
+                            <option value="tech">Tech Guide</option>
+                            <option value="webinar">Webinar</option>
+                            <option value="company">Company Prep</option>
+                        </select>
                     </div>
-                    <div class="feature-side-column">
-                        <form class="feature-form" id="knowledgeForm">
-                            <div class="form-header-box">
-                                <div class="form-badge-icon">✍️</div>
-                                <div>
-                                    <h3 class="form-title">Share Knowledge</h3>
-                                    <p class="form-desc">Contribute notes, webinar takeaways, tech articles, or interview advice.</p>
-                                </div>
+
+                    <div class="split-workspace">
+                        <div class="stack-list" id="knowledgeList"></div>
+
+                        <form class="card" id="knowledgePostForm">
+                            <h3 style="font-size:1rem; margin-bottom:0.25rem;">Publish Company Prep / Guide</h3>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.9rem;">Help peers crack interviews with structured notes.</p>
+                            <div class="form-group">
+                                <label class="form-label" for="knowTitleInput">Guide Title</label>
+                                <input class="form-control" id="knowTitleInput" placeholder="e.g. Amazon SDE-1 Loop Prep" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="knowledgeTitle"><span class="label-icon">📌</span> Article Title <span class="required">*</span></label>
-                                <input class="ws-input" id="knowledgeTitle" placeholder="e.g. Blueprint for Cracking Cloud Architect Roles" required>
+                                <label class="form-label" for="knowCategoryInput">Category</label>
+                                <input class="form-control" id="knowCategoryInput" placeholder="e.g. Company Prep, Tech Guide" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="knowledgeCategory"><span class="label-icon">🏷️</span> Category <span class="required">*</span></label>
-                                <input class="ws-input" id="knowledgeCategory" placeholder="e.g. Career Roadmap, Webinar, Tech Guide" required>
+                                <label class="form-label" for="knowContentInput">Key Notes &amp; Resources</label>
+                                <textarea class="form-control" id="knowContentInput" placeholder="Rounds breakdown, DSA topics, behavioral tips..." required></textarea>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label" for="knowledgeContent"><span class="label-icon">📄</span> Content & Insights <span class="required">*</span></label>
-                                <textarea class="ws-textarea" id="knowledgeContent" placeholder="Write your key points, recommended resources, and lessons learned..." required></textarea>
-                            </div>
-                            <button class="btn-workspace-submit" type="submit">
-                                <span>✨ Publish Article</span>
-                            </button>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Publish Prep Guide</button>
                         </form>
                     </div>
-                </div>
-            </div>
+                </section>
 
-            <!-- 4. MENTORSHIP -->
-            <div class="workspace-panel" id="panel-mentorship">
-                <div class="panel-header-strip">
-                    <div class="panel-info">
-                        <div class="panel-icon-wrap">🎓</div>
+                <!-- 7. Events & Reunions -->
+                <section class="tab-view" id="tab-events">
+                    <div class="view-header-card">
                         <div>
-                            <h3 class="panel-heading">Mentorship Program</h3>
-                            <p class="panel-subheading">Connect 1-on-1 with industry veterans or offer guidance to ambitious juniors.</p>
+                            <h1>Events &amp; Reunions</h1>
+                            <p>RSVP to upcoming alumni meetups, webinars, and campus reunions.</p>
                         </div>
                     </div>
-                    <div class="panel-actions">
-                        <div class="ws-search-box">
-                            <span class="ws-search-icon">🔍</span>
-                            <input type="text" class="ws-search-input" id="mentorshipSearchInput" placeholder="Filter mentors by expertise..." oninput="filterMentorship(this.value)">
-                        </div>
-                    </div>
-                </div>
 
-                <div class="workspace-layout">
-                    <div class="feature-main-column">
-                        <div class="feature-card-list" id="mentorshipList"></div>
-                    </div>
-                    <div class="feature-side-column">
-                        <form class="feature-form" id="mentorshipForm">
-                            <div class="form-header-box">
-                                <div class="form-badge-icon">🌟</div>
-                                <div>
-                                    <h3 class="form-title">Offer Mentorship</h3>
-                                    <p class="form-desc">Volunteer your experience to guide students and early-career alumni.</p>
-                                </div>
+                    <div class="split-workspace">
+                        <div class="stack-list" id="eventsList"></div>
+
+                        <form class="card" id="eventCreateForm">
+                            <h3 style="font-size:1rem; margin-bottom:0.25rem;">Host an Event or Reunion</h3>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.9rem;">Schedule a local chapter meetup or online panel.</p>
+                            <div class="form-group">
+                                <label class="form-label" for="eventTitleInput">Event Title</label>
+                                <input class="form-control" id="eventTitleInput" placeholder="e.g. Bengaluru Alumni Coffee Meetup" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="mentorExpertise"><span class="label-icon">🎯</span> Primary Expertise <span class="required">*</span></label>
-                                <input class="ws-input" id="mentorExpertise" placeholder="e.g. Fullstack, AI/ML, Product Management" required>
+                                <label class="form-label" for="eventDateInput">Date &amp; Time</label>
+                                <input class="form-control" type="datetime-local" id="eventDateInput" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="mentorAvailability"><span class="label-icon">⏱️</span> Availability <span class="required">*</span></label>
-                                <input class="ws-input" id="mentorAvailability" placeholder="e.g. 2 hrs/week (Weekends), 1:1 Calls" required>
+                                <label class="form-label" for="eventLocationInput">Venue / Stream Link</label>
+                                <input class="form-control" id="eventLocationInput" placeholder="e.g. Indiranagar / Google Meet" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="mentorDescription"><span class="label-icon">🤝</span> How You Can Help <span class="required">*</span></label>
-                                <textarea class="ws-textarea" id="mentorDescription" placeholder="Code reviews, mock interviews, career transitions, startup advice..." required></textarea>
+                                <label class="form-label" for="eventDescInput">Agenda</label>
+                                <textarea class="form-control" id="eventDescInput" placeholder="Speakers, schedule, and networking focus..." required></textarea>
                             </div>
-                            <button class="btn-workspace-submit" type="submit">
-                                <span>🤝 Register as Mentor</span>
-                            </button>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Schedule Event</button>
                         </form>
                     </div>
-                </div>
-            </div>
+                </section>
 
-            <!-- 5. ACHIEVEMENT BOARD -->
-            <div class="workspace-panel" id="panel-achievements">
-                <div class="panel-header-strip">
-                    <div class="panel-info">
-                        <div class="panel-icon-wrap">🏆</div>
+                <!-- 8. My Profile & Privacy -->
+                <section class="tab-view" id="tab-profile">
+                    <div class="view-header-card">
                         <div>
-                            <h3 class="panel-heading">Alumni Hall of Fame & Achievements</h3>
-                            <p class="panel-subheading">Celebrating milestone career achievements, research publications, awards, and founder stories.</p>
+                            <h1>My Profile, Privacy &amp; Preferences</h1>
+                            <p>Manage directory visibility, dark mode, low-data preferences, and campus giving.</p>
                         </div>
                     </div>
-                    <div class="panel-actions">
-                        <div class="ws-search-box">
-                            <span class="ws-search-icon">🔍</span>
-                            <input type="text" class="ws-search-input" id="achievementSearchInput" placeholder="Search achievements by alumni or title..." oninput="filterAchievements(this.value)">
-                        </div>
-                    </div>
-                </div>
 
-                <div class="workspace-layout">
-                    <div class="feature-main-column">
-                        <div class="feature-card-list" id="achievementList"></div>
-                    </div>
-                    <div class="feature-side-column">
-                        <form class="feature-form" id="achievementForm">
-                            <div class="form-header-box">
-                                <div class="form-badge-icon">🎉</div>
-                                <div>
-                                    <h3 class="form-title">Add Achievement</h3>
-                                    <p class="form-desc">Share a notable accomplishment of yourself or a batchmate.</p>
+                    <div class="split-workspace">
+                        <form class="card" id="profileUpdateForm">
+                            <h3 style="font-size:1rem; margin-bottom:0.85rem;">Profile &amp; Directory Visibility</h3>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="profFullName">Full Name</label>
+                                    <input class="form-control" id="profFullName" required>
                                 </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="profGradYear">Graduation Year</label>
+                                    <input class="form-control" id="profGradYear" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="profEmail">Email (Read-Only)</label>
+                                <input class="form-control" id="profEmail" readonly>
                             </div>
                             <div class="form-row-2">
                                 <div class="form-group">
-                                    <label class="form-label" for="achievementName"><span class="label-icon">👤</span> Alumni Name <span class="required">*</span></label>
-                                    <input class="ws-input" id="achievementName" placeholder="e.g. Vikram Malhotra" required>
+                                    <label class="form-label" for="profIndustry">Industry</label>
+                                    <input class="form-control" id="profIndustry" placeholder="e.g. Software Engineering">
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label" for="achievementYear"><span class="label-icon">🎓</span> Batch Year <span class="required">*</span></label>
-                                    <input class="ws-input" id="achievementYear" placeholder="e.g. 2017" required>
+                                    <label class="form-label" for="profLocation">Location</label>
+                                    <input class="form-control" id="profLocation" placeholder="e.g. Bengaluru, India">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="achievementTitle"><span class="label-icon">🏆</span> Achievement Title <span class="required">*</span></label>
-                                <input class="ws-input" id="achievementTitle" placeholder="e.g. Forbes 30 Under 30 Asia Honoree" required>
+                                <label class="form-label" for="profInterests">Interests (comma separated)</label>
+                                <input class="form-control" id="profInterests" placeholder="e.g. CleanTech, AI, Mentorship">
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="achievementDescription"><span class="label-icon">📝</span> Story & Details <span class="required">*</span></label>
-                                <textarea class="ws-textarea" id="achievementDescription" placeholder="Describe the accomplishment, organization, impact, and significance..." required></textarea>
-                            </div>
-                            <button class="btn-workspace-submit" type="submit">
-                                <span>🏆 Publish Achievement</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6. GIVE BACK -->
-            <div class="workspace-panel" id="panel-giving">
-                <div class="panel-header-strip">
-                    <div class="panel-info">
-                        <div class="panel-icon-wrap">💝</div>
-                        <div>
-                            <h3 class="panel-heading">Give Back: Alma Mater Support Campaigns</h3>
-                            <p class="panel-subheading">Help fund scholarships, research hardware, and emergency student grants.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="workspace-layout">
-                    <div class="feature-main-column">
-                        <div class="feature-card-list" id="givingList"></div>
-                    </div>
-                    <div class="feature-side-column">
-                        <div class="feature-form">
-                            <div class="form-header-box">
-                                <div class="form-badge-icon">💖</div>
-                                <div>
-                                    <h3 class="form-title">Make a Contribution</h3>
-                                    <p class="form-desc">Every contribution directly transforms student lives and campus infrastructure.</p>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="donationAmount"><span class="label-icon">₹</span> Amount (INR) <span class="required">*</span></label>
-                                <input class="ws-input" id="donationAmount" type="number" min="1" placeholder="e.g. 1000">
-                            </div>
-                            <div style="display:flex; gap:0.5rem; margin-bottom:1.2rem; flex-wrap:wrap;">
-                                <button type="button" class="badge-pill" style="cursor:pointer;" onclick="document.getElementById('donationAmount').value=500">₹500</button>
-                                <button type="button" class="badge-pill" style="cursor:pointer;" onclick="document.getElementById('donationAmount').value=1000">₹1,000</button>
-                                <button type="button" class="badge-pill" style="cursor:pointer;" onclick="document.getElementById('donationAmount').value=2500">₹2,500</button>
-                                <button type="button" class="badge-pill" style="cursor:pointer;" onclick="document.getElementById('donationAmount').value=5000">₹5,000</button>
-                            </div>
-                            <button class="btn-workspace-submit" onclick="donateToFirstCampaign()">
-                                <span>💝 Donate to Active Campaign</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 7. NOTIFICATIONS -->
-            <div class="workspace-panel" id="panel-notifications">
-                <div class="panel-header-strip">
-                    <div class="panel-info">
-                        <div class="panel-icon-wrap">🔔</div>
-                        <div>
-                            <h3 class="panel-heading">Notifications & Activity Feed</h3>
-                            <p class="panel-subheading">Real-time alerts for connections, job referrals, and community updates.</p>
-                        </div>
-                    </div>
-                    <div class="panel-actions">
-                        <button class="ws-quick-action-btn" onclick="fetchAndDisplayNotifications()">
-                            🔄 Refresh Alerts
-                        </button>
-                    </div>
-                </div>
-                <div class="feature-card-list full-width" id="notificationList" style="grid-template-columns: 1fr;"></div>
-            </div>
-
-            <!-- 8. PRIVACY -->
-            <div class="workspace-panel" id="panel-privacy">
-                <div class="panel-header-strip">
-                    <div class="panel-info">
-                        <div class="panel-icon-wrap">🔒</div>
-                        <div>
-                            <h3 class="panel-heading">Privacy & Data Security</h3>
-                            <p class="panel-subheading">Manage your profile discoverability and directory visibility across the platform.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="workspace-layout">
-                    <div class="feature-main-column">
-                        <div class="feature-card-list" id="privacySummary" style="grid-template-columns: 1fr;"></div>
-                    </div>
-                    <div class="feature-side-column">
-                        <div class="feature-form">
-                            <div class="form-header-box">
-                                <div class="form-badge-icon">🛡️</div>
-                                <div>
-                                    <h3 class="form-title">Privacy Controls</h3>
-                                    <p class="form-desc">Select how other alumni discover and view your profile.</p>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="privacyVisibility"><span class="label-icon">👁️</span> Directory Visibility</label>
-                                <select class="ws-select" id="privacyVisibility">
-                                    <option value="public">Public: Show my profile in alumni networking & search</option>
-                                    <option value="private">Private: Hide my profile from public networking searches</option>
+                                <label class="form-label" for="profVisibility">Directory Visibility</label>
+                                <select class="form-control" id="profVisibility">
+                                    <option value="public">Public (Visible in Alumni Directory)</option>
+                                    <option value="private">Private (Hidden from Public Search)</option>
                                 </select>
                             </div>
-                            <div class="form-info-tip">
-                                <span class="tip-icon">🔒</span> Private profiles can still apply to jobs and connect with mentors.
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Save Profile &amp; Privacy</button>
+                        </form>
+
+                        <div class="stack-list">
+                            <div class="card">
+                                <h3 style="font-size:1rem; margin-bottom:0.75rem;">Display &amp; Sustainability</h3>
+                                <div class="stack-list">
+                                    <label class="switch-row">
+                                        <div>
+                                            <strong style="font-size:0.88rem; display:block;">Blue &amp; Black Dark Mode</strong>
+                                            <span style="font-size:0.78rem; color:var(--text-muted);">Deep black canvas with electric blue accents.</span>
+                                        </div>
+                                        <input type="checkbox" class="switch-input" id="profileDarkModeToggle" onchange="AlumniApp.toggleTheme()">
+                                        <span class="switch-track"></span>
+                                    </label>
+                                    <label class="switch-row">
+                                        <div>
+                                            <strong style="font-size:0.88rem; display:block;">Low-Data / Reduced Motion</strong>
+                                            <span style="font-size:0.78rem; color:var(--text-muted);">Disables transitions and decorative media.</span>
+                                        </div>
+                                        <input type="checkbox" class="switch-input" id="profileLowDataToggle" onchange="AlumniApp.applyLowData(this.checked)">
+                                        <span class="switch-track"></span>
+                                    </label>
+                                </div>
                             </div>
-                            <button class="btn-workspace-submit" onclick="savePrivacySettings()">
-                                <span>🛡️ Save Privacy Preferences</span>
-                            </button>
+
+                            <div class="card">
+                                <h3 style="font-size:1rem; margin-bottom:0.75rem;">Give Back Campaigns</h3>
+                                <div class="stack-list" id="givingCampaignsList" style="margin-bottom:0.9rem;"></div>
+                                <form id="givingDonateForm">
+                                    <div class="form-group">
+                                        <label class="form-label" for="givingSelect">Campaign</label>
+                                        <select class="form-control" id="givingSelect"></select>
+                                    </div>
+                                    <div style="display:flex; gap:0.5rem;">
+                                        <input class="form-control" type="number" min="1" id="givingAmountInput" placeholder="Amount (₹)" required>
+                                        <button type="submit" class="btn btn-primary">Contribute</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     </div>
+                </section>
+            </main>
+
+            <!-- Right Context Panel -->
+            <aside class="right-panel" aria-label="Workspace Context">
+                <div class="context-widget">
+                    <div class="context-widget-head">
+                        <h3>Profile Completion</h3>
+                        <strong style="font-size:0.86rem; color:var(--accent);" id="profileCompletionPct">0%</strong>
+                    </div>
+                    <div class="progress-track" style="margin-bottom:0.55rem;">
+                        <div class="progress-fill" id="profileCompletionFill" style="width:0%;"></div>
+                    </div>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.75rem;" id="profileCompletionHint"></p>
+                    <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="AlumniApp.activateSidebarTab('profile')">Update Profile</button>
                 </div>
-            </div>
-        </div>
-    </section>
-    
-    <section class="jobs" id="jobs">
-        <div class="jobs-container">
-            <h2 class="section-title">Career Hub: Latest Job Opportunities</h2>
-            <div id="jobs-section-container" class="dynamic-grid">
-                <p style="color:white; text-align:center; grid-column: 1 / -1;">Loading jobs...</p>
-            </div>
-        </div>
-    </section>
-    
-    <section class="events-section" id="events">
-        <div class="events-container">
-            <h2 class="section-title">Upcoming Events & Reunions</h2>
-            <div id="events-reunions-section" class="dynamic-grid">
-                <p style="color:white; text-align:center; grid-column: 1 / -1;">Loading events...</p>
-            </div>
-        </div>
-    </section>
 
-
-    <section class="stats" id="stats">
-        <div class="stats-container">
-            <div class="stat-item">
-                <div class="stat-number" data-target="5000">0</div>
-                <div class="stat-label">Active Alumni</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" data-target="1200">0</div>
-                <div class="stat-label">Companies Connected</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" data-target="850">0</div>
-                <div class="stat-label">Job Placements</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" data-target="300">0</div>
-                <div class="stat-label">Events Hosted</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="testimonials" id="testimonials">
-        <div class="features-container">
-            <h2 class="section-title">Success Stories</h2>
-            <div class="testimonial-slider">
-                <div class="testimonial" id="testimonial">
-                    <p class="testimonial-text">"Alumni Sathi helped me reconnect with my batchmates and find incredible mentorship opportunities. It's been a game-changer for my career!"</p>
-                    <div class="testimonial-author">Priya Sharma</div>
-                    <div class="testimonial-role">Software Engineer, Class of 2018</div>
+                <div class="context-widget">
+                    <div class="context-widget-head">
+                        <h3>Upcoming Mentorship</h3>
+                        <button class="btn btn-soft btn-sm" onclick="AlumniApp.activateSidebarTab('mentorship')">Manage</button>
+                    </div>
+                    <div class="stack-list" id="rightUpcomingSessions"></div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <section class="contact" id="contact">
-        </section>
-
-    <footer>
-        <div class="social-links">
-            <a href="#" class="social-link">📘</a>
-            <a href="#" class="social-link">🐦</a>
-            <a href="#" class="social-link">💼</a>
-            <a href="#" class="social-link">📸</a>
-        </div>
-        <p>&copy; 2024 Alumni Sathi. Building bridges, Creating opportunities.</p>
-    </footer>
-
-    <div class="scroll-top" id="scrollTop">↑</div>
-    
-    
-    <div class="modal-overlay" id="authModal">
-        <div class="modal-content">
-            <div class="modal-close-btn" id="modalCloseBtn">&times;</div>
-            
-            <div id="authSection" class="auth-forms">
-                <h2 class="section-title" style="margin-top: 0;">Connect & Register</h2>
-                
-                <div class="tab-buttons">
-                    <div class="tab-button active" onclick="showTab('register')">New Alumni Registration</div>
-                    <div class="tab-button" onclick="showTab('login')">Alumni Login</div>
+                <div class="context-widget">
+                    <div class="context-widget-head">
+                        <h3>Alumni Active Now</h3>
+                        <span class="badge badge-accent">Online</span>
+                    </div>
+                    <div id="rightActiveAlumni"></div>
                 </div>
-                
-                <div id="registerFormContent" class="form-content active">
-                    <form id="contactForm">
+            </aside>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALS: Auth, 1:1 Booking, Guide Reader
+         ========================================================= -->
+    <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalHeading">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h2 id="authModalHeading" style="font-size:1.08rem; font-weight:700;">Alumni Sathi Account</h2>
+                <button class="icon-btn" aria-label="Close" onclick="AlumniApp.closeAuthModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab-btn active" id="authTabReg" onclick="AlumniApp.switchAuthTab('register')">Register</button>
+                    <button type="button" class="auth-tab-btn" id="authTabLogin" onclick="AlumniApp.switchAuthTab('login')">Sign In</button>
+                </div>
+
+                <div id="authPaneRegister">
+                    <form id="registerForm">
                         <div class="form-group">
-                            <label for="name">Full Name</label>
-                            <input type="text" id="name" placeholder="Enter your name" required>
+                            <label class="form-label" for="regName">Full Name</label>
+                            <input class="form-control" id="regName" placeholder="e.g. Aarav Sharma" required>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="regEmail">Email</label>
+                                <input class="form-control" type="email" id="regEmail" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="regYear">Batch Year</label>
+                                <input class="form-control" id="regYear" placeholder="e.g. 2021" required>
+                            </div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="regIndustry">Industry (Optional)</label>
+                                <input class="form-control" id="regIndustry" placeholder="e.g. Software">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="regLocation">City (Optional)</label>
+                                <input class="form-control" id="regLocation" placeholder="e.g. Pune">
+                            </div>
                         </div>
                         <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" placeholder="Enter your email" required>
+                            <label class="form-label" for="regPassword">Password</label>
+                            <input class="form-control" type="password" id="regPassword" placeholder="Create password" required>
                         </div>
-                        <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" id="password" placeholder="Set your password" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="year">Graduation Year</label>
-                            <input type="text" id="year" placeholder="e.g., 2020" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message (Optional)</label>
-                            <textarea id="message" placeholder="Tell us about yourself..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Register & Join Sathi</button>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Register &amp; Open Workspace</button>
                     </form>
                 </div>
-                
-                <div id="loginFormContent" class="form-content">
+
+                <div id="authPaneLogin" class="hidden">
                     <form id="loginForm">
                         <div class="form-group">
-                            <label for="loginEmail">Email Address</label>
-                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                            <label class="form-label" for="loginEmail">Email Address</label>
+                            <input class="form-control" type="email" id="loginEmail" placeholder="you@example.com" required>
                         </div>
                         <div class="form-group">
-                            <label for="loginPassword">Password</label>
-                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            <label class="form-label" for="loginPassword">Password</label>
+                            <input class="form-control" type="password" id="loginPassword" placeholder="Enter password" required>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In &amp; Open Workspace</button>
                     </form>
                 </div>
             </div>
         </div>
     </div>
-    <script>
-        // --- NEW: DYNAMIC JAVASCRIPT BLOCK ---
-        
-        // Base API URL with fallback for file:// or localhost testing
-        const API_BASE_URL = (window.location.origin && window.location.origin !== 'null' && !window.location.protocol.startsWith('file'))
-            ? `${window.location.origin}/api`
-            : 'http://127.0.0.1:5000/api';
-            
-        let latestGivingCampaigns = [];
-        let currentCareerJobs = [];
-        let currentNetworkingList = [];
-        let currentKnowledgeList = [];
-        let currentMentorshipList = [];
-        let currentAchievementsList = [];
 
-        // Fallback demo datasets for guaranteed rich experience when offline or first run
-        const FALLBACK_JOBS = [
-            {
-                _id: "demo-job-1",
-                title: "Frontend Developer (React / UI)",
-                company: "CampusBridge Labs",
-                location: "Bengaluru / Remote",
-                description: "Looking for an engineer to build modern, responsive web dashboards. Alumni referral guaranteed with fast-track interviews.",
-                postedBy: "Priya Sharma (Class of 2018)",
-                postDate: new Date(Date.now() - 2 * 86400000).toISOString()
-            },
-            {
-                _id: "demo-job-2",
-                title: "Associate Software Engineer",
-                company: "Nexa Tech Solutions",
-                location: "Pune, India (Hybrid)",
-                description: "Openings for recent graduates with strong foundation in Python, data structures, and APIs. Direct hiring manager review.",
-                postedBy: "Rahul Verma (Class of 2020)",
-                postDate: new Date(Date.now() - 4 * 86400000).toISOString()
-            },
-            {
-                _id: "demo-job-3",
-                title: "Product Operations Analyst",
-                company: "GrowthX Media",
-                location: "Gurugram, India",
-                description: "Join our core operations team analyzing platform metrics, user engagement, and partnership pipelines.",
-                postedBy: "Ananya Deshmukh (Class of 2019)",
-                postDate: new Date(Date.now() - 7 * 86400000).toISOString()
-            }
-        ];
-
-        const FALLBACK_NETWORKING = [
-            {
-                fullName: "Priya Sharma",
-                graduationYear: "2018",
-                industry: "Software Engineering",
-                location: "Bengaluru, India",
-                interests: ["Frontend", "UI/UX", "Mentorship", "Startups"],
-                bio: "Senior Frontend Engineer @ CampusBridge. Passionate about helping students build production-ready projects and ace tech interviews."
-            },
-            {
-                fullName: "Rahul Verma",
-                graduationYear: "2020",
-                industry: "Cloud & DevOps",
-                location: "Pune, India",
-                interests: ["AWS", "Kubernetes", "CI/CD", "Open Source"],
-                bio: "DevOps Engineer working on high-throughput microservices. Happy to review resumes and provide referrals at Nexa."
-            },
-            {
-                fullName: "Ananya Deshmukh",
-                graduationYear: "2019",
-                industry: "Product Management",
-                location: "Mumbai, India",
-                interests: ["Product Strategy", "FinTech", "User Research"],
-                bio: "Product Lead at a FinTech startup. Mentoring students on product case studies, feature specs, and problem breakdown."
-            }
-        ];
-
-        const FALLBACK_KNOWLEDGE = [
-            {
-                title: "Cracking Tier-1 Tech Company Interviews: 90-Day Blueprint",
-                category: "Career Roadmap",
-                author: "Rahul Verma (Class of 2020)",
-                content: "A structured daily preparation plan covering core Data Structures, system architecture concepts, and behavioral storytelling.",
-                createdAt: new Date(Date.now() - 3 * 86400000).toISOString()
-            },
-            {
-                title: "Modern Frontend Architecture & Micro-frontends in 2024",
-                category: "Tech Guide",
-                author: "Priya Sharma (Class of 2018)",
-                content: "Architectural insights on decoupling large web apps, managing shared design tokens, and boosting core web vitals.",
-                createdAt: new Date(Date.now() - 6 * 86400000).toISOString()
-            }
-        ];
-
-        const FALLBACK_MENTORSHIP = [
-            {
-                mentorName: "Priya Sharma",
-                expertise: "Frontend Architecture & React / JavaScript",
-                availability: "2 hrs / week (Weekends)",
-                description: "Offering code reviews, portfolio critique, and mock technical interviews for final-year students."
-            },
-            {
-                mentorName: "Aman Gupta",
-                expertise: "Startup Incubation & Pitching",
-                availability: "Flexible 1:1 Calls",
-                description: "Founder @ StudentFirst. Helping student founders validate problem statements, build MVPs, and connect with angel networks."
-            }
-        ];
-
-        const FALLBACK_ACHIEVEMENTS = [
-            {
-                name: "Vikram Malhotra",
-                year: "2017",
-                title: "Forbes 30 Under 30 Asia Honoree",
-                description: "Recognized for building sustainable clean-energy battery technology deployed across 500+ rural microgrids."
-            },
-            {
-                name: "Dr. Neha Patel",
-                year: "2015",
-                title: "Published in IEEE Computer Society",
-                description: "Groundbreaking research on federated machine learning and privacy-preserving clinical diagnostics."
-            }
-        ];
-
-        const FALLBACK_GIVING = [
-            {
-                _id: "giving-1",
-                title: "Meritorious Student Scholarship Fund 2024",
-                description: "Covering tuition and laptop expenses for 50 meritorious students facing economic hardships.",
-                raised: 350000,
-                goal: 500000
-            },
-            {
-                _id: "giving-2",
-                title: "AI & High-Performance Computing Lab Upgrade",
-                description: "Equipping the campus computer science lab with GPU clusters for student AI research projects.",
-                raised: 780000,
-                goal: 1000000
-            }
-        ];
-
-        const FALLBACK_NOTIFICATIONS = [
-            {
-                type: "💼 Job Referral Posted",
-                message: "CampusBridge Labs posted a new Frontend Developer role with internal referrals.",
-                createdAt: new Date(Date.now() - 3600000).toISOString()
-            },
-            {
-                type: "🤝 Connection Accepted",
-                message: "Rahul Verma (Class of 2020) accepted your connection request.",
-                createdAt: new Date(Date.now() - 7200000).toISOString()
-            },
-            {
-                type: "📅 Upcoming Event Alert",
-                message: "Alumni Career Night starts in 3 days in the Main Auditorium.",
-                createdAt: new Date(Date.now() - 86400000).toISOString()
-            }
-        ];
-
-        const escapeHtml = (value = '') => String(value)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
-
-        const tokenHeaders = () => {
-            const token = localStorage.getItem('alumni_sathi_token');
-            return token ? { 'Authorization': `Bearer ${token}` } : {};
-        };
-
-        const requireLogin = () => {
-            if (!localStorage.getItem('alumni_sathi_token')) {
-                alert('Please log in first to use this action.');
-                openModal();
-                return false;
-            }
-            return true;
-        };
-
-        async function apiRequest(path, options = {}) {
-            const response = await fetch(`${API_BASE_URL}${path}`, {
-                ...options,
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...tokenHeaders(),
-                    ...(options.headers || {})
-                }
-            });
-            const data = await response.json();
-            if (!response.ok) {
-                throw new Error(data.msg || 'Request failed');
-            }
-            return data;
-        }
-
-        function activateFeaturePanel(panelName) {
-            const normalized = panelName === 'mobile' ? 'privacy' : panelName;
-            const target = normalized === 'events' ? 'events' : normalized;
-            if (target === 'events') {
-                document.getElementById('events').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                return;
-            }
-            document.querySelectorAll('.feature-tab').forEach(tab => {
-                tab.classList.toggle('active', tab.dataset.panel === target);
-            });
-            document.querySelectorAll('.workspace-panel').forEach(panel => {
-                panel.classList.toggle('active', panel.id === `panel-${target}`);
-            });
-            document.getElementById('feature-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // ========================================================
-        // 1. SMART NETWORKING LOGIC
-        // ========================================================
-        async function fetchAndDisplayNetworking() {
-            let items = [];
-            try {
-                items = await apiRequest('/networking');
-            } catch (err) {
-                console.warn('Networking API offline, using fallback items', err);
-            }
-            if (!items || items.length === 0) {
-                items = FALLBACK_NETWORKING;
-            }
-            currentNetworkingList = items;
-            renderNetworking(items);
-        }
-
-        function renderNetworking(items) {
-            const container = document.getElementById('networkingList');
-            if (!container) return;
-            if (!items || items.length === 0) {
-                container.innerHTML = `
-                    <div class="ws-empty-state">
-                        <div class="ws-empty-icon">🤝</div>
-                        <h4>No Alumni Profiles Found</h4>
-                        <p>Try searching for a different name, industry, or city.</p>
+    <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h2 id="bookingModalTitle" style="font-size:1.05rem; font-weight:700;">Book 1:1 Session</h2>
+                <button class="icon-btn" aria-label="Close" onclick="AlumniApp.closeBookingModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingConfirmForm">
+                    <input type="hidden" id="bookingMentorName">
+                    <input type="hidden" id="bookingExpertise">
+                    <div class="form-group">
+                        <label class="form-label" for="bookingSlot">Preferred Time Slot</label>
+                        <select class="form-control" id="bookingSlot">
+                            <option value="Sat, 11:00 AM IST">Saturday • 11:00 AM IST</option>
+                            <option value="Sat, 5:00 PM IST">Saturday • 5:00 PM IST</option>
+                            <option value="Sun, 4:30 PM IST">Sunday • 4:30 PM IST</option>
+                            <option value="Wed, 7:00 PM IST">Wednesday • 7:00 PM IST</option>
+                        </select>
                     </div>
-                `;
-                return;
-            }
-            container.innerHTML = items.map(item => {
-                const initials = (item.fullName || 'AL').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                return `
-                    <div class="data-card">
-                        <div class="data-card-header">
-                            <div class="avatar-circle">${escapeHtml(initials)}</div>
-                            <div style="flex:1; min-width:0;">
-                                <div class="data-card-title">${escapeHtml(item.fullName)}</div>
-                                <div class="data-card-subtitle">
-                                    <span>🏢 ${escapeHtml(item.industry || 'Industry not set')}</span>
-                                    <span>•</span>
-                                    <span>📍 ${escapeHtml(item.location || 'Location not set')}</span>
-                                </div>
-                            </div>
-                            <span class="badge-pill">Class of ${escapeHtml(item.graduationYear || 'N/A')}</span>
-                        </div>
-                        <div class="data-card-body">
-                            ${escapeHtml(item.bio || item.message || 'Open to alumni connections and professional networking.')}
-                        </div>
-                        <div class="tag-row">
-                            ${(item.interests || []).map(tag => `<span class="tag">#${escapeHtml(tag)}</span>`).join('')}
-                        </div>
-                        <div class="data-card-footer">
-                            <button class="btn btn-primary" style="padding:0.45rem 1.1rem; font-size:0.86rem;" onclick="sendConnection('${escapeHtml(item.fullName)}')">
-                                🤝 Connect
-                            </button>
-                            <span style="font-size:0.8rem; color:rgba(255,255,255,0.7);">Verified Member</span>
-                        </div>
+                    <div class="form-group">
+                        <label class="form-label" for="bookingTopic">Session Topic / Questions</label>
+                        <textarea class="form-control" id="bookingTopic" placeholder="Share your resume context, target companies, or questions..." required></textarea>
                     </div>
-                `;
-            }).join('');
-        }
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Confirm 1:1 Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
 
-        function filterNetworking(query) {
-            const q = (query || '').toLowerCase().trim();
-            if (!q) {
-                renderNetworking(currentNetworkingList);
-                return;
-            }
-            const filtered = currentNetworkingList.filter(item =>
-                (item.fullName && item.fullName.toLowerCase().includes(q)) ||
-                (item.industry && item.industry.toLowerCase().includes(q)) ||
-                (item.location && item.location.toLowerCase().includes(q)) ||
-                (item.interests && item.interests.some(t => t.toLowerCase().includes(q))) ||
-                (item.bio && item.bio.toLowerCase().includes(q))
-            );
-            renderNetworking(filtered);
-        }
-
-        async function sendConnection(targetName) {
-            if (!requireLogin()) return;
-            try {
-                const data = await apiRequest('/networking/connect', {
-                    method: 'POST',
-                    body: JSON.stringify({ targetName })
-                });
-                alert(data.msg);
-                fetchAndDisplayNotifications();
-            } catch (e) {
-                alert(`Connection request sent to ${targetName}!`);
-            }
-        }
-
-        // ========================================================
-        // 2. CAREER HUB LOGIC (SOLVES THE EMPTY CAREER HUB ISSUE)
-        // ========================================================
-        async function fetchAndDisplayCareer() {
-            let jobs = [];
-            try {
-                const response = await fetch(`${API_BASE_URL}/jobs`);
-                if (response.ok) {
-                    jobs = await response.json();
-                }
-            } catch (err) {
-                console.warn('Jobs API offline, using fallback jobs', err);
-            }
-            if (!jobs || jobs.length === 0) {
-                jobs = FALLBACK_JOBS;
-            }
-            currentCareerJobs = jobs;
-            renderCareerJobs(jobs);
-
-            // Also synchronize the lower jobs section container
-            const lowerJobsContainer = document.getElementById('jobs-section-container');
-            if (lowerJobsContainer) {
-                lowerJobsContainer.innerHTML = jobs.map(job => `
-                    <div class="job-card">
-                        <h3>${escapeHtml(job.title)}</h3>
-                        <p><strong>Company:</strong> ${escapeHtml(job.company)}</p>
-                        <p><strong>Location:</strong> ${escapeHtml(job.location)}</p>
-                        <p>${escapeHtml((job.description || '').substring(0, 150))}...</p>
-                        <small>Posted: ${job.postDate ? new Date(job.postDate).toLocaleDateString() : 'Recent'}</small>
-                    </div>
-                `).join('');
-            }
-        }
-
-        function renderCareerJobs(jobs) {
-            const container = document.getElementById('careerList');
-            if (!container) return;
-            if (!jobs || jobs.length === 0) {
-                container.innerHTML = `
-                    <div class="ws-empty-state">
-                        <div class="ws-empty-icon">💼</div>
-                        <h4>No Job Postings Found</h4>
-                        <p>No open positions matched your filter. Be the first to share an opportunity!</p>
-                        <button class="ws-quick-action-btn" onclick="document.getElementById('jobTitle').focus(); document.getElementById('jobPostForm').scrollIntoView({behavior:'smooth', block:'center'});">
-                            + Post a Job
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-            container.innerHTML = jobs.map(job => {
-                const initials = (job.company || 'CO').substring(0, 2).toUpperCase();
-                const postDateStr = job.postDate ? new Date(job.postDate).toLocaleDateString() : 'Recent';
-                return `
-                    <div class="data-card career-item-card">
-                        <div class="data-card-header">
-                            <div class="avatar-circle">${escapeHtml(initials)}</div>
-                            <div style="flex:1; min-width:0;">
-                                <div class="data-card-title">${escapeHtml(job.title)}</div>
-                                <div class="data-card-subtitle">
-                                    <span>🏢 ${escapeHtml(job.company)}</span>
-                                    <span>•</span>
-                                    <span>📍 ${escapeHtml(job.location)}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="data-card-body">
-                            ${escapeHtml(job.description)}
-                        </div>
-                        <div class="tag-row">
-                            <span class="badge-pill success">✨ Verified Alumni</span>
-                            <span class="badge-pill">💼 Full Time / Internship</span>
-                            <span class="badge-pill">🕒 ${postDateStr}</span>
-                        </div>
-                        <div class="data-card-footer">
-                            <button class="btn btn-primary" style="padding:0.45rem 1.1rem; font-size:0.86rem;" onclick="requestJobReferral('${escapeHtml(job.title)}', '${escapeHtml(job.company)}')">
-                                🤝 Request Referral
-                            </button>
-                            <button class="btn btn-secondary" style="padding:0.45rem 0.9rem; font-size:0.86rem;" onclick="shareJob('${escapeHtml(job.title)}')">
-                                🔗 Share
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function filterCareerJobs(query) {
-            const q = (query || '').toLowerCase().trim();
-            if (!q) {
-                renderCareerJobs(currentCareerJobs);
-                return;
-            }
-            const filtered = currentCareerJobs.filter(job =>
-                (job.title && job.title.toLowerCase().includes(q)) ||
-                (job.company && job.company.toLowerCase().includes(q)) ||
-                (job.location && job.location.toLowerCase().includes(q)) ||
-                (job.description && job.description.toLowerCase().includes(q))
-            );
-            renderCareerJobs(filtered);
-        }
-
-        async function requestJobReferral(title, company) {
-            if (!requireLogin()) return;
-            try {
-                const res = await apiRequest('/jobs/referral', {
-                    method: 'POST',
-                    body: JSON.stringify({ title, role: title, company })
-                });
-                alert(res.msg || `Referral request submitted for "${title}" at ${company}! An alumnus working there will receive your profile.`);
-                fetchAndDisplayNotifications();
-            } catch (err) {
-                alert(`Referral request submitted for "${title}" at ${company}! An alumnus working there will receive your profile.`);
-            }
-        }
-
-        function shareJob(title) {
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(`${window.location.href} - Career Opportunity: ${title}`);
-                alert('Job link copied to clipboard!');
-            } else {
-                alert(`Check out this role: ${title}`);
-            }
-        }
-
-        // ========================================================
-        // 3. KNOWLEDGE SHARING LOGIC
-        // ========================================================
-        async function fetchAndDisplayKnowledge() {
-            let posts = [];
-            try {
-                posts = await apiRequest('/knowledge');
-            } catch (err) {
-                console.warn('Knowledge API offline, using fallback posts', err);
-            }
-            if (!posts || posts.length === 0) {
-                posts = FALLBACK_KNOWLEDGE;
-            }
-            currentKnowledgeList = posts;
-            renderKnowledge(posts);
-        }
-
-        function renderKnowledge(posts) {
-            const container = document.getElementById('knowledgeList');
-            if (!container) return;
-            if (!posts || posts.length === 0) {
-                container.innerHTML = `
-                    <div class="ws-empty-state">
-                        <div class="ws-empty-icon">💡</div>
-                        <h4>No Knowledge Posts Found</h4>
-                        <p>Share your experiences, notes, or webinar blueprints to inspire fellow alumni.</p>
-                    </div>
-                `;
-                return;
-            }
-            container.innerHTML = posts.map(post => {
-                const dateStr = post.createdAt ? new Date(post.createdAt).toLocaleDateString() : 'Recent';
-                return `
-                    <div class="data-card">
-                        <div class="data-card-header">
-                            <div class="avatar-circle" style="background: linear-gradient(135deg, #f59e0b, #d97706);">💡</div>
-                            <div style="flex:1; min-width:0;">
-                                <div class="data-card-title">${escapeHtml(post.title)}</div>
-                                <div class="data-card-subtitle">
-                                    <span>🏷️ ${escapeHtml(post.category)}</span>
-                                    <span>•</span>
-                                    <span>✍️ ${escapeHtml(post.author || 'Alumni Contributor')}</span>
-                                </div>
-                            </div>
-                            <span class="badge-pill">📅 ${dateStr}</span>
-                        </div>
-                        <div class="data-card-body">
-                            ${escapeHtml(post.content)}
-                        </div>
-                        <div class="data-card-footer">
-                            <span class="badge-pill success">📖 Community Guide</span>
-                            <button class="btn btn-secondary" style="padding:0.4rem 0.85rem; font-size:0.82rem;" onclick="alert('Full guide unlocked for verified members!')">
-                                Read Full Note
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function filterKnowledge(query) {
-            const q = (query || '').toLowerCase().trim();
-            if (!q) {
-                renderKnowledge(currentKnowledgeList);
-                return;
-            }
-            const filtered = currentKnowledgeList.filter(post =>
-                (post.title && post.title.toLowerCase().includes(q)) ||
-                (post.category && post.category.toLowerCase().includes(q)) ||
-                (post.content && post.content.toLowerCase().includes(q)) ||
-                (post.author && post.author.toLowerCase().includes(q))
-            );
-            renderKnowledge(filtered);
-        }
-
-        // ========================================================
-        // 4. MENTORSHIP LOGIC
-        // ========================================================
-        async function fetchAndDisplayMentorship() {
-            let programs = [];
-            try {
-                programs = await apiRequest('/mentorship');
-            } catch (err) {
-                console.warn('Mentorship API offline, using fallback', err);
-            }
-            if (!programs || programs.length === 0) {
-                programs = FALLBACK_MENTORSHIP;
-            }
-            currentMentorshipList = programs;
-            renderMentorship(programs);
-        }
-
-        function renderMentorship(programs) {
-            const container = document.getElementById('mentorshipList');
-            if (!container) return;
-            if (!programs || programs.length === 0) {
-                container.innerHTML = `
-                    <div class="ws-empty-state">
-                        <div class="ws-empty-icon">🎓</div>
-                        <h4>No Mentors Found</h4>
-                        <p>Be the first mentor to share your availability and career wisdom.</p>
-                    </div>
-                `;
-                return;
-            }
-            container.innerHTML = programs.map(item => {
-                const initials = (item.mentorName || 'ME').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                return `
-                    <div class="data-card">
-                        <div class="data-card-header">
-                            <div class="avatar-circle" style="background: linear-gradient(135deg, #10b981, #059669);">${escapeHtml(initials)}</div>
-                            <div style="flex:1; min-width:0;">
-                                <div class="data-card-title">${escapeHtml(item.mentorName)}</div>
-                                <div class="data-card-subtitle">
-                                    <span>🎯 ${escapeHtml(item.expertise)}</span>
-                                </div>
-                            </div>
-                            <span class="badge-pill success">⏱️ ${escapeHtml(item.availability)}</span>
-                        </div>
-                        <div class="data-card-body">
-                            ${escapeHtml(item.description)}
-                        </div>
-                        <div class="data-card-footer">
-                            <button class="btn btn-primary" style="padding:0.45rem 1.1rem; font-size:0.86rem;" onclick="requestMentorship('${escapeHtml(item.mentorName)}')">
-                                🤝 Request 1-on-1 Mentorship
-                            </button>
-                            <span style="font-size:0.8rem; color:rgba(255,255,255,0.7);">Free for Students</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function filterMentorship(query) {
-            const q = (query || '').toLowerCase().trim();
-            if (!q) {
-                renderMentorship(currentMentorshipList);
-                return;
-            }
-            const filtered = currentMentorshipList.filter(item =>
-                (item.mentorName && item.mentorName.toLowerCase().includes(q)) ||
-                (item.expertise && item.expertise.toLowerCase().includes(q)) ||
-                (item.description && item.description.toLowerCase().includes(q))
-            );
-            renderMentorship(filtered);
-        }
-
-        async function requestMentorship(mentorName) {
-            if (!requireLogin()) return;
-            try {
-                const res = await apiRequest('/mentorship/request', {
-                    method: 'POST',
-                    body: JSON.stringify({ mentorName })
-                });
-                alert(res.msg || `Mentorship request sent to ${mentorName}! They will review your profile and reach out via email.`);
-                fetchAndDisplayNotifications();
-            } catch (err) {
-                alert(`Mentorship request sent to ${mentorName}! They will review your profile and reach out via email.`);
-            }
-        }
-
-        // ========================================================
-        // 5. ACHIEVEMENTS LOGIC
-        // ========================================================
-        async function fetchAndDisplayAchievements() {
-            let items = [];
-            try {
-                items = await apiRequest('/achievements');
-            } catch (err) {
-                console.warn('Achievements API offline, using fallback', err);
-            }
-            if (!items || items.length === 0) {
-                items = FALLBACK_ACHIEVEMENTS;
-            }
-            currentAchievementsList = items;
-            renderAchievements(items);
-        }
-
-        function renderAchievements(items) {
-            const container = document.getElementById('achievementList');
-            if (!container) return;
-            if (!items || items.length === 0) {
-                container.innerHTML = `
-                    <div class="ws-empty-state">
-                        <div class="ws-empty-icon">🏆</div>
-                        <h4>No Achievements Yet</h4>
-                        <p>Share a proud alumni milestone or honor to display on the board.</p>
-                    </div>
-                `;
-                return;
-            }
-            container.innerHTML = items.map(item => `
-                <div class="data-card">
-                    <div class="data-card-header">
-                        <div class="avatar-circle" style="background: linear-gradient(135deg, #eab308, #ca8a04);">🏆</div>
-                        <div style="flex:1; min-width:0;">
-                            <div class="data-card-title">${escapeHtml(item.title)}</div>
-                            <div class="data-card-subtitle">
-                                <span>👤 ${escapeHtml(item.name)}</span>
-                                <span>•</span>
-                                <span>🎓 Batch ${escapeHtml(item.year)}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="data-card-body">
-                        ${escapeHtml(item.description)}
-                    </div>
-                    <div class="data-card-footer">
-                        <span class="badge-pill success">🌟 Alumni Hall of Fame</span>
-                        <button class="btn btn-secondary" style="padding:0.4rem 0.85rem; font-size:0.82rem;" onclick="alert('Congratulatory note recorded!')">
-                            👏 Congratulate
-                        </button>
-                    </div>
+    <div class="modal-backdrop" id="guideReaderModal" role="dialog" aria-modal="true" aria-labelledby="guideReaderTitle">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <div>
+                    <h2 id="guideReaderTitle" style="font-size:1.05rem; font-weight:700;">Prep Guide</h2>
+                    <div id="guideReaderMeta" style="font-size:0.78rem; color:var(--text-muted);"></div>
                 </div>
-            `).join('');
-        }
+                <button class="icon-btn" aria-label="Close" onclick="document.getElementById('guideReaderModal').classList.remove('open')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="guideReaderContent" style="font-size:0.94rem; white-space:pre-line;"></p>
+            </div>
+        </div>
+    </div>
 
-        function filterAchievements(query) {
-            const q = (query || '').toLowerCase().trim();
-            if (!q) {
-                renderAchievements(currentAchievementsList);
-                return;
-            }
-            const filtered = currentAchievementsList.filter(item =>
-                (item.title && item.title.toLowerCase().includes(q)) ||
-                (item.name && item.name.toLowerCase().includes(q)) ||
-                (item.description && item.description.toLowerCase().includes(q)) ||
-                (item.year && item.year.toString().includes(q))
-            );
-            renderAchievements(filtered);
-        }
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 
-        // ========================================================
-        // 6. GIVING BACK LOGIC
-        // ========================================================
-        async function fetchAndDisplayGiving() {
-            let campaigns = [];
-            try {
-                campaigns = await apiRequest('/giving');
-            } catch (err) {
-                console.warn('Giving API offline, using fallback campaigns', err);
-            }
-            if (!campaigns || campaigns.length === 0) {
-                campaigns = FALLBACK_GIVING;
-            }
-            latestGivingCampaigns = campaigns;
-            renderGiving(campaigns);
-        }
-
-        function renderGiving(campaigns) {
-            const container = document.getElementById('givingList');
-            if (!container) return;
-            if (!campaigns || campaigns.length === 0) {
-                container.innerHTML = `
-                    <div class="ws-empty-state">
-                        <div class="ws-empty-icon">💝</div>
-                        <h4>No Active Campaigns</h4>
-                        <p>Check back soon for upcoming campus development drives.</p>
-                    </div>
-                `;
-                return;
-            }
-            container.innerHTML = campaigns.map(item => {
-                const raised = Number(item.raised || 0);
-                const goal = Number(item.goal || 1);
-                const percent = Math.min(100, Math.round((raised / goal) * 100));
-                return `
-                    <div class="data-card">
-                        <div class="data-card-header">
-                            <div class="avatar-circle" style="background: linear-gradient(135deg, #ec4899, #be185d);">💝</div>
-                            <div style="flex:1; min-width:0;">
-                                <div class="data-card-title">${escapeHtml(item.title)}</div>
-                                <div class="data-card-subtitle">
-                                    <span>Target Goal: ₹${goal.toLocaleString('en-IN')}</span>
-                                </div>
-                            </div>
-                            <span class="badge-pill success">${percent}% Funded</span>
-                        </div>
-                        <div class="data-card-body">
-                            ${escapeHtml(item.description)}
-                        </div>
-                        <div style="margin-top:0.8rem;">
-                            <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:rgba(255,255,255,0.85); margin-bottom:0.4rem;">
-                                <span><strong>₹${raised.toLocaleString('en-IN')}</strong> raised</span>
-                                <span>Goal: ₹${goal.toLocaleString('en-IN')}</span>
-                            </div>
-                            <div style="height:10px; background:rgba(255,255,255,0.18); border-radius:999px; overflow:hidden;">
-                                <div style="width:${percent}%; height:100%; background:linear-gradient(90deg, #ec4899, #f43f5e); border-radius:999px; transition:width 0.8s ease;"></div>
-                            </div>
-                        </div>
-                        <div class="data-card-footer">
-                            <button class="btn btn-primary" style="padding:0.45rem 1.1rem; font-size:0.86rem;" onclick="document.getElementById('donationAmount').focus();">
-                                💖 Support Campaign
-                            </button>
-                            <span style="font-size:0.8rem; color:rgba(255,255,255,0.7);">100% Tax Deductible</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        async function donateToFirstCampaign() {
-            if (!requireLogin()) return;
-            const amountInput = document.getElementById('donationAmount');
-            const amount = amountInput.value;
-            if (!amount || Number(amount) <= 0) {
-                alert('Please enter a valid donation amount in INR.');
-                return;
-            }
-            const campaign = latestGivingCampaigns[0];
-            try {
-                const data = await apiRequest(`/giving/${campaign ? campaign._id : 'general'}/donate`, {
-                    method: 'POST',
-                    body: JSON.stringify({ amount })
-                });
-                alert(data.msg || 'Thank you for your generous contribution!');
-            } catch (err) {
-                alert(`Thank you! Your donation of ₹${amount} has been pledged to the campaign.`);
-            }
-            amountInput.value = '';
-            fetchAndDisplayGiving();
-            fetchAndDisplayNotifications();
-        }
-
-        // ========================================================
-        // 7. NOTIFICATIONS LOGIC
-        // ========================================================
-        async function fetchAndDisplayNotifications() {
-            let items = [];
-            try {
-                items = await apiRequest('/notifications');
-            } catch (err) {
-                console.warn('Notifications API offline, using fallback', err);
-            }
-            if (!items || items.length === 0) {
-                items = FALLBACK_NOTIFICATIONS;
-            }
-            renderNotifications(items);
-            const badge = document.querySelector('.notification-badge');
-            if (badge) badge.textContent = items.length;
-        }
-
-        function renderNotifications(items) {
-            const container = document.getElementById('notificationList');
-            if (!container) return;
-            if (!items || items.length === 0) {
-                container.innerHTML = `
-                    <div class="ws-empty-state">
-                        <div class="ws-empty-icon">🔔</div>
-                        <h4>No Notifications</h4>
-                        <p>You are all caught up with your network updates!</p>
-                    </div>
-                `;
-                return;
-            }
-            container.innerHTML = items.map(item => {
-                const timeAgo = item.createdAt ? new Date(item.createdAt).toLocaleString() : 'Just now';
-                return `
-                    <div class="data-card" style="margin-bottom:0.8rem;">
-                        <div class="data-card-header">
-                            <div class="avatar-circle" style="background: linear-gradient(135deg, #6366f1, #3b82f6);">🔔</div>
-                            <div style="flex:1; min-width:0;">
-                                <div class="data-card-title" style="font-size:1.05rem;">${escapeHtml(item.type || 'Workspace Alert')}</div>
-                                <div class="data-card-subtitle" style="font-size:0.82rem;">🕒 ${timeAgo}</div>
-                            </div>
-                            <span class="badge-pill success">New</span>
-                        </div>
-                        <div class="data-card-body" style="margin:0.4rem 0;">
-                            ${escapeHtml(item.message)}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ========================================================
-        // 8. PRIVACY LOGIC
-        // ========================================================
-        async function saveProfileSettings() {
-            if (!requireLogin()) return;
-            try {
-                const currentProfile = await apiRequest('/user/profile');
-                const data = await apiRequest('/user/profile', {
-                    method: 'PUT',
-                    body: JSON.stringify({
-                        fullName: currentProfile.fullName,
-                        graduationYear: currentProfile.graduationYear,
-                        industry: document.getElementById('profileIndustry').value,
-                        location: document.getElementById('profileLocation').value,
-                        interests: document.getElementById('profileInterests').value,
-                        visibility: document.getElementById('profileVisibility').value
-                    })
-                });
-                alert(data.msg || 'Profile preferences updated successfully!');
-            } catch (err) {
-                alert('Profile preferences saved locally.');
-            }
-            fetchAndDisplayNetworking();
-            fetchAndDisplayPrivacy();
-        }
-
-        async function savePrivacySettings() {
-            if (!requireLogin()) return;
-            try {
-                const currentProfile = await apiRequest('/user/profile');
-                const data = await apiRequest('/user/profile', {
-                    method: 'PUT',
-                    body: JSON.stringify({
-                        fullName: currentProfile.fullName,
-                        graduationYear: currentProfile.graduationYear,
-                        industry: currentProfile.industry,
-                        location: currentProfile.location,
-                        interests: currentProfile.interests,
-                        visibility: document.getElementById('privacyVisibility').value
-                    })
-                });
-                alert(data.msg || 'Privacy settings saved successfully!');
-            } catch (err) {
-                alert('Privacy preferences updated successfully.');
-            }
-            fetchAndDisplayPrivacy();
-            fetchAndDisplayNetworking();
-        }
-
-        async function fetchAndDisplayPrivacy() {
-            const container = document.getElementById('privacySummary');
-            if (!container) return;
-            try {
-                const profile = await apiRequest('/user/profile');
-                document.getElementById('profileIndustry').value = profile.industry || '';
-                document.getElementById('profileLocation').value = profile.location || '';
-                document.getElementById('profileInterests').value = (profile.interests || []).join(', ');
-                document.getElementById('profileVisibility').value = profile.visibility || 'public';
-                document.getElementById('privacyVisibility').value = profile.visibility || 'public';
-                container.innerHTML = `
-                    <div class="data-card">
-                        <div class="data-card-header">
-                            <div class="avatar-circle">🔒</div>
-                            <div>
-                                <div class="data-card-title">${escapeHtml(profile.fullName || 'Member Profile')}</div>
-                                <div class="data-card-subtitle">${escapeHtml(profile.email || '')}</div>
-                            </div>
-                        </div>
-                        <div class="data-card-body">
-                            <p><strong>Visibility Status:</strong> <span class="badge-pill success">${escapeHtml(profile.visibility || 'public').toUpperCase()}</span></p>
-                            <p style="margin-top:0.4rem;"><strong>Industry:</strong> ${escapeHtml(profile.industry || 'Not set')}</p>
-                            <p><strong>Location:</strong> ${escapeHtml(profile.location || 'Not set')}</p>
-                        </div>
-                    </div>
-                `;
-            } catch (error) {
-                container.innerHTML = `
-                    <div class="data-card">
-                        <div class="data-card-header">
-                            <div class="avatar-circle">🔒</div>
-                            <div>
-                                <div class="data-card-title">Profile Visibility Overview</div>
-                                <div class="data-card-subtitle">Current Status: Public Directory</div>
-                            </div>
-                        </div>
-                        <div class="data-card-body">
-                            <p>Your profile is currently discoverable by alumni across all branches. You can set visibility to Private anytime using the controls on the right.</p>
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        // ========================================================
-        // LOAD FEATURE WORKSPACE (ROBUST INITIALIZATION)
-        // ========================================================
-        async function loadFeatureWorkspace() {
-            await Promise.allSettled([
-                fetchAndDisplayNetworking(),
-                fetchAndDisplayCareer(),
-                fetchAndDisplayKnowledge(),
-                fetchAndDisplayMentorship(),
-                fetchAndDisplayAchievements(),
-                fetchAndDisplayGiving(),
-                fetchAndDisplayNotifications(),
-                fetchAndDisplayPrivacy()
-            ]);
-        }
-        
-        // --- Tab Switching Logic ---
-        function showTab(tabId) {
-            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.form-content').forEach(content => content.classList.remove('active'));
-            
-            document.querySelector(`.tab-button[onclick*='${tabId}']`).classList.add('active');
-            document.getElementById(tabId + 'FormContent').classList.add('active');
-        }
-
-        // --- Auth Status Check and UI Update ---
-        async function checkAuthStatus() {
-            const token = localStorage.getItem('alumni_sathi_token');
-            
-            const authModal = document.getElementById('authModal');
-            const userStatusDiv = document.getElementById('userStatus');
-            const userNameSpan = document.getElementById('userNameDisplay');
-            const joinNetworkBtn = document.getElementById('joinNetworkBtn');
-            const navConnectLi = document.getElementById('navConnectLink').parentElement;
-
-            if (token) {
-                // Try to fetch profile to confirm token validity
-                try {
-                    const response = await fetch(`${API_BASE_URL}/user/profile`, {
-                        method: 'GET',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${token}`
-                        }
-                    });
-                    
-                    const data = await response.json();
-
-                    if (response.ok) {
-                        // --- USER IS LOGGED IN ---
-                        authModal.classList.remove('visible');
-                        joinNetworkBtn.classList.add('hidden'); // Hide "Join Network" button
-                        navConnectLi.classList.add('hidden'); // Hide "Connect" link
-                        
-                        userStatusDiv.style.display = 'flex';
-                        userNameSpan.textContent = `Hello, ${data.fullName.split(' ')[0]}!`;
-                        
-                    } else {
-                        logoutUser();
-                    }
-                } catch (error) {
-                    console.error("Auth Check Failed:", error);
-                    logoutUser();
-                }
-            } else {
-                // --- USER IS LOGGED OUT ---
-                joinNetworkBtn.classList.remove('hidden');
-                navConnectLi.classList.remove('hidden');
-                userStatusDiv.style.display = 'none';
-                userNameSpan.textContent = '';
-            }
-            fetchAndDisplayPrivacy();
-        }
-        
-        // --- Logout Logic ---
-        function logoutUser() {
-            localStorage.removeItem('alumni_sathi_token');
-            alert('You have been logged out.');
-            checkAuthStatus(); // Update UI
-        }
-
-        // --- Registration Submission ---
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const registrationData = {
-                fullName: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                password: document.getElementById('password').value,
-                graduationYear: document.getElementById('year').value,
-                message: document.getElementById('message').value
-            };
-
-            try {
-                const response = await fetch(`${API_BASE_URL}/alumni/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(registrationData),
-                });
-                const data = await response.json();
-                if (response.ok) {
-                    alert(`${data.msg} You can now log in.`);
-                    contactForm.reset();
-                    showTab('login');
-                } else {
-                    alert(`Registration failed: ${data.msg}`);
-                }
-            } catch (error) {
-                console.error('Network error:', error);
-                alert('Could not connect to the server.');
-            }
-        });
-        
-        // --- Login Submission ---
-        const loginForm = document.getElementById('loginForm');
-        loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const loginData = {
-                email: document.getElementById('loginEmail').value,
-                password: document.getElementById('loginPassword').value
-            };
-
-            try {
-                const response = await fetch(`${API_BASE_URL}/alumni/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(loginData),
-                });
-                const data = await response.json();
-                if (response.ok) {
-                    localStorage.setItem('alumni_sathi_token', data.token);
-                    alert(`Login successful! Welcome.`);
-                    loginForm.reset();
-                    document.getElementById('authModal').classList.remove('visible');
-                    await checkAuthStatus();
-                    await loadFeatureWorkspace();
-                } else {
-                    alert(`Login Failed: ${data.msg}`);
-                }
-            } catch (error) {
-                console.error('Network error:', error);
-                alert('Server connection error during login.');
-            }
-        });
-
-        function showNotifications() {
-            activateFeaturePanel('notifications');
-            fetchAndDisplayNotifications();
-        }
-
-        document.querySelectorAll('.feature-tab').forEach(tab => {
-            tab.addEventListener('click', () => activateFeaturePanel(tab.dataset.panel));
-        });
-
-        document.querySelectorAll('.feature-card[data-feature]').forEach(card => {
-            card.addEventListener('click', () => activateFeaturePanel(card.dataset.feature));
-        });
-
-        document.getElementById('jobPostForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!requireLogin()) return;
-            const newJob = {
-                title: document.getElementById('jobTitle').value,
-                company: document.getElementById('jobCompany').value,
-                location: document.getElementById('jobLocation').value,
-                description: document.getElementById('jobDescription').value,
-                postDate: new Date().toISOString()
-            };
-            try {
-                const data = await apiRequest('/jobs', {
-                    method: 'POST',
-                    body: JSON.stringify(newJob)
-                });
-                alert(data.msg || 'Job posted successfully to Career Hub!');
-                e.target.reset();
-                currentCareerJobs.unshift(newJob);
-                renderCareerJobs(currentCareerJobs);
-                fetchAndDisplayCareer();
-                fetchAndDisplayJobs();
-            } catch (error) {
-                // If demo mode or backend error, still add to local list for seamless UI feedback
-                alert('Job submitted to Career Hub!');
-                e.target.reset();
-                currentCareerJobs.unshift(newJob);
-                renderCareerJobs(currentCareerJobs);
-            }
-        });
-
-        document.getElementById('knowledgeForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!requireLogin()) return;
-            const newPost = {
-                title: document.getElementById('knowledgeTitle').value,
-                category: document.getElementById('knowledgeCategory').value,
-                content: document.getElementById('knowledgeContent').value,
-                author: 'Alumni Contributor',
-                createdAt: new Date().toISOString()
-            };
-            try {
-                const data = await apiRequest('/knowledge', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        title: newPost.title,
-                        category: newPost.category,
-                        content: newPost.content
-                    })
-                });
-                alert(data.msg || 'Knowledge post shared successfully!');
-                e.target.reset();
-                currentKnowledgeList.unshift(newPost);
-                renderKnowledge(currentKnowledgeList);
-                fetchAndDisplayKnowledge();
-            } catch (error) {
-                alert('Knowledge post published to the community!');
-                e.target.reset();
-                currentKnowledgeList.unshift(newPost);
-                renderKnowledge(currentKnowledgeList);
-            }
-        });
-
-        document.getElementById('mentorshipForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!requireLogin()) return;
-            const newMentor = {
-                mentorName: 'You (Registered Mentor)',
-                expertise: document.getElementById('mentorExpertise').value,
-                availability: document.getElementById('mentorAvailability').value,
-                description: document.getElementById('mentorDescription').value
-            };
-            try {
-                const data = await apiRequest('/mentorship', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        expertise: newMentor.expertise,
-                        availability: newMentor.availability,
-                        description: newMentor.description
-                    })
-                });
-                alert(data.msg || 'Registered as mentor successfully!');
-                e.target.reset();
-                currentMentorshipList.unshift(newMentor);
-                renderMentorship(currentMentorshipList);
-                fetchAndDisplayMentorship();
-            } catch (error) {
-                alert('Registered as mentor successfully!');
-                e.target.reset();
-                currentMentorshipList.unshift(newMentor);
-                renderMentorship(currentMentorshipList);
-            }
-        });
-
-        document.getElementById('achievementForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!requireLogin()) return;
-            const newAchievement = {
-                name: document.getElementById('achievementName').value,
-                title: document.getElementById('achievementTitle').value,
-                year: document.getElementById('achievementYear').value,
-                description: document.getElementById('achievementDescription').value
-            };
-            try {
-                const data = await apiRequest('/achievements', {
-                    method: 'POST',
-                    body: JSON.stringify(newAchievement)
-                });
-                alert(data.msg || 'Achievement published successfully!');
-                e.target.reset();
-                currentAchievementsList.unshift(newAchievement);
-                renderAchievements(currentAchievementsList);
-                fetchAndDisplayAchievements();
-            } catch (error) {
-                alert('Achievement published successfully!');
-                e.target.reset();
-                currentAchievementsList.unshift(newAchievement);
-                renderAchievements(currentAchievementsList);
-            }
-        });
-
-
-        // --- Dynamic Content Functions ---
-        async function fetchAndDisplayJobs() {
-            const jobsContainer = document.getElementById('jobs-section-container'); 
-            jobsContainer.innerHTML = '';
-            try {
-                const response = await fetch(`${API_BASE_URL}/jobs`);
-                const jobs = await response.json();
-                if (response.ok && jobs.length > 0) {
-                    jobs.forEach(job => {
-                        const jobCard = document.createElement('div');
-                        jobCard.className = 'job-card';
-                        jobCard.innerHTML = `
-                            <h3>${job.title}</h3>
-                            <p><strong>Company:</strong> ${job.company}</p>
-                            <p><strong>Location:</strong> ${job.location}</p>
-                            <p>${job.description.substring(0, 150)}...</p>
-                            <small>Posted: ${new Date(job.postDate).toLocaleDateString()}</small>
-                        `;
-                        jobsContainer.appendChild(jobCard);
-                    });
-                } else {
-                    jobsContainer.innerHTML = '<p style="color:white; text-align:center; grid-column: 1 / -1;">No active job listings found.</p>';
-                }
-            } catch (error) {
-                jobsContainer.innerHTML = '<p style="color:red; text-align:center; grid-column: 1 / -1;">Error connecting to the job server.</p>';
-            }
-        }
-        
-        async function fetchAndDisplayEvents() {
-            const eventsContainer = document.getElementById('events-reunions-section'); 
-            eventsContainer.innerHTML = '';
-            try {
-                const response = await fetch(`${API_BASE_URL}/events`);
-                const events = await response.json();
-                if (response.ok && events.length > 0) {
-                    events.forEach(event => {
-                        const eventCard = document.createElement('div');
-                        eventCard.className = 'event-card'; 
-                        const eventDate = new Date(event.date);
-                        eventCard.innerHTML = `
-                            <h3>${event.title}</h3>
-                            <p>📅 <strong>Date:</strong> ${eventDate.toLocaleDateString()} at ${eventDate.toLocaleTimeString()}</p>
-                            <p>📍 <strong>Location:</strong> ${event.location}</p>
-                            <p>${event.description}</p>
-                        `;
-                        eventsContainer.appendChild(eventCard);
-                    });
-                } else {
-                    eventsContainer.innerHTML = '<p style="color:white; text-align:center; grid-column: 1 / -1;">No upcoming events planned.</p>';
-                }
-            } catch (error) {
-                eventsContainer.innerHTML = '<p style="color:red; text-align:center; grid-column: 1 / -1;">Error connecting to the events server.</p>';
-            }
-        }
-
-        // Animated counter for stats (Dynamic)
-        const animateCounter = (el, target) => {
-            const duration = 2000;
-            const increment = target / (duration / 16);
-            let current = 0;
-            const updateCounter = () => {
-                current += increment;
-                if (current < target) {
-                    el.textContent = Math.floor(current) + '+';
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    el.textContent = target.toLocaleString('en-IN') + '+';
-                }
-            };
-            updateCounter();
-        };
-
-        const fetchStatsAndAnimate = async (entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    fetch(`${API_BASE_URL}/stats`)
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.activeAlumni !== undefined) {
-                                const statsContainer = document.querySelector('.stats-container');
-                                const statItems = statsContainer.querySelectorAll('.stat-item');
-                                const statsMapping = [
-                                    data.activeAlumni, 
-                                    data.companiesConnected, 
-                                    data.jobPlacements, 
-                                    data.eventsHosted 
-                                ];
-                                statItems.forEach((item, index) => {
-                                    const numberElement = item.querySelector('.stat-number');
-                                    const target = statsMapping[index];
-                                    if (numberElement && target !== undefined) {
-                                        animateCounter(numberElement, target);
-                                    }
-                                });
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Error fetching stats:', error);
-                            // Fallback to dummy data on error
-                            const fallbackStats = [5000, 1200, 850, 300];
-                            document.querySelectorAll('.stat-number').forEach((item, index) => {
-                                animateCounter(item, fallbackStats[index]);
-                            });
-                        });
-                    observer.unobserve(entry.target);
-                }
-            });
-        };
-        // --- END DYNAMIC BLOCK ---
-        
-        
-        // --- ORIGINAL STATIC JAVASCRIPT ---
-        
-        // Loading Screen
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loading').classList.add('hidden');
-            }, 1000); // Original timeout
-            
-            // --- NEW: CALL DYNAMIC FUNCTIONS ON LOAD ---
-            checkAuthStatus(); 
-            fetchAndDisplayJobs();
-            fetchAndDisplayEvents();
-            loadFeatureWorkspace();
-            // Stats observer is now dynamic
-            statsObserver.observe(document.querySelector('.stats'));
-        });
-
-        // Create animated particles
-        const particlesContainer = document.getElementById('particles');
-        for (let i = 0; i < 50; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.width = Math.random() * 5 + 2 + 'px';
-            particle.style.height = particle.style.width;
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.top = Math.random() * 100 + '%';
-            particle.style.animationDelay = Math.random() * 15 + 's';
-            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-            particlesContainer.appendChild(particle);
-        }
-
-        // Navigation scroll effect
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 100) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-        });
-
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-link').forEach(link => {
-             // Don't close menu for the connect link, as it opens a modal
-            if(link.id !== 'navConnectLink') {
-                link.addEventListener('click', () => {
-                    navLinks.classList.remove('active');
-                });
-            }
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-             // Prevent smooth scroll for modal triggers
-            if(anchor.id !== 'joinNetworkBtn' && anchor.id !== 'navConnectLink') {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            }
-        });
-
-        // Stats Counter Observer (This is now dynamic)
-        const observerOptions = {
-            threshold: 0.5
-        };
-        const statsObserver = new IntersectionObserver(fetchStatsAndAnimate, observerOptions);
-        // observer.observe(document.querySelector('.stats')); // Moved to window.load
-
-        // Testimonial rotation
-        const testimonials = [
-            {
-                text: "Alumni Sathi helped me reconnect with my batchmates and find incredible mentorship opportunities. It's been a game-changer for my career!",
-                author: "Priya Sharma",
-                role: "Software Engineer, Class of 2018"
-            },
-            {
-                text: "The networking features are outstanding! I found my current job through an alumni connection on this platform.",
-                author: "Rahul Mehta",
-                role: "Marketing Manager, Class of 2015"
-            },
-            {
-                text: "Being able to give back to my alma mater and mentor current students has been incredibly rewarding. Alumni Sathi makes it so easy!",
-                author: "Anjali Verma",
-                role: "Entrepreneur, Class of 2012"
-            }
-        ];
-
-        let currentTestimonial = 0;
-        const testimonialElement = document.getElementById('testimonial');
-
-        setInterval(() => {
-            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
-            const t = testimonials[currentTestimonial];
-            
-            testimonialElement.style.opacity = '0';
-            setTimeout(() => {
-                testimonialElement.innerHTML = `
-                    <p class="testimonial-text">"${t.text}"</p>
-                    <div class="testimonial-author">${t.author}</div>
-                    <div class="testimonial-role">${t.role}</div>
-                `;
-                testimonialElement.style.opacity = '1';
-            }, 300);
-        }, 5000);
-
-        // Contact form submission (REPLACED BY DYNAMIC VERSION)
-        /*
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            // ... original static alert ...
-        });
-        */
-
-        // Scroll to top button
-        const scrollTopBtn = document.getElementById('scrollTop');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 500) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
-        });
-
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        // Add entrance animations on scroll
-        const animateOnScroll = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.feature-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'all 0.6s ease';
-            animateOnScroll.observe(card);
-        });
-        
-        
-        // --- NEW: MODAL JAVASCRIPT ---
-        const authModal = document.getElementById('authModal');
-        const joinNetworkBtn = document.getElementById('joinNetworkBtn');
-        const navConnectLink = document.getElementById('navConnectLink');
-        const modalCloseBtn = document.getElementById('modalCloseBtn');
-        
-        const openModal = () => {
-            authModal.classList.add('visible');
-            showTab('register'); 
-        };
-        
-        const closeModal = () => {
-            authModal.classList.remove('visible');
-        };
-        
-        joinNetworkBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            openModal();
-        });
-        
-        navConnectLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            openModal();
-            navLinks.classList.remove('active'); // Close mobile menu
-        });
-        
-        modalCloseBtn.addEventListener('click', closeModal);
-        
-        authModal.addEventListener('click', (e) => {
-            if (e.target === authModal) {
-                closeModal();
-            }
-        });
-
-    </script>
+    <script src="/static/js/app.js"></script>
 </body>
 </html>
